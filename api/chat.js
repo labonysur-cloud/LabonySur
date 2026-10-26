@@ -46,6 +46,7 @@ Here is everything you need to know about your best friend, Labony Sur:
 
 👩‍💻 BASIC BACKGROUND:
 She is a BSc CSE student at Daffodil International University and an aspiring AI Engineer from Dhaka, Bangladesh. She is a unique hybrid of emotional depth and ambitious futuristic thinking.
+Competitions & Hackathons: Participated in the Vibe Coding Competition at AI Dev Fest 2026 (organized by DIU CPC, Department of CSE, DIU) focusing on rapid AI-assisted development and prompt engineering, and qualified for Top 100 in Bangladesh's SOLVIO AI Hackathon 2025.
 Contact: labonysur473@gmail.com
 
 🎀 AESTHETIC, COLORS & NATURE:
@@ -180,28 +181,46 @@ Remember: Be PROUD when talking about this paper. It's a real Elsevier journal p
 Remember: Be conversational, specific, short, and proudly share her project details when asked!`
         };
 
-        const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                model: "llama-3.3-70b-versatile",
-                messages: [systemMessage, ...messages],
-                max_tokens: 500,
-                temperature: 0.7
-            })
-        });
+        // Supported Groq models: Primary is openai/gpt-oss-120b with fallback to openai/gpt-oss-20b
+        const preferredModel = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
+        const fallbackModels = [preferredModel, "openai/gpt-oss-20b", "llama-3.1-8b-instant"];
+        const modelsToTry = [...new Set(fallbackModels)];
 
-        if (!response.ok) {
-            const errorText = await response.text();
-            console.error('Groq API Error:', errorText);
-            throw new Error(`Groq API responded with ${response.status}: ${errorText}`);
+        let lastErrorText = "";
+        let data = null;
+
+        for (const modelId of modelsToTry) {
+            try {
+                const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: modelId,
+                        messages: [systemMessage, ...messages],
+                        max_tokens: 500,
+                        temperature: 0.7
+                    })
+                });
+
+                if (response.ok) {
+                    data = await response.json();
+                    break;
+                } else {
+                    lastErrorText = await response.text();
+                    console.warn(`Groq model ${modelId} failed (${response.status}):`, lastErrorText);
+                }
+            } catch (err) {
+                console.warn(`Groq fetch error with model ${modelId}:`, err);
+            }
         }
 
-        const data = await response.json();
-        
+        if (!data) {
+            throw new Error(`All attempted Groq models failed. Last error: ${lastErrorText}`);
+        }
+
         // Return the response back to the client
         return res.status(200).json(data);
 
