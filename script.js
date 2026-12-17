@@ -1,30 +1,11 @@
-﻿const loaderStartTime = performance.now();
-
-function hideLiquidLoader() {
+﻿window.addEventListener('load', () => {
     const loader = document.getElementById('loading-screen');
-    if (!loader || loader.classList.contains('hidden')) return;
-    const elapsed = performance.now() - loaderStartTime;
-    const minDuration = 850;
-    const delay = Math.max(0, minDuration - elapsed);
-    setTimeout(() => {
+    if (loader) {
         loader.classList.add('hidden');
-    }, delay);
-}
-
-window.addEventListener('load', hideLiquidLoader);
-setTimeout(hideLiquidLoader, 3500);
+    }
+});
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Mount 3D Liquid Silver Loading Screen
-    const loaderEl = document.getElementById('loading-screen');
-    if (loaderEl && !document.querySelector('script[data-liquid-loader]')) {
-        const loaderScript = document.createElement('script');
-        loaderScript.type = 'module';
-        loaderScript.src = 'liquid-loader.js';
-        loaderScript.setAttribute('data-liquid-loader', 'true');
-        document.body.appendChild(loaderScript);
-    }
-
     // Subtle Scroll-Reveal for Futuristic Cards
     const revealTargets = document.querySelectorAll(
         '.bento-card, .project-card, .education-block, .stat-card, .cert-item, .activity-item, .paper-card, .research-entry, .resume-card'
