@@ -110,6 +110,8 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
         curveSegments: 32
     });
     starGeo.center();
+    starGeo.computeBoundingBox();
+    const frontZ = starGeo.boundingBox.max.z;
 
     const chromeMat = new THREE.MeshPhysicalMaterial({
         color: 0xeef3f8,
@@ -124,9 +126,9 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
     botGroup.add(starMesh);
 
     // 2. Thin Silver Chrome Bezel Ring
-    const bezelGeo = new THREE.TorusGeometry(0.49, 0.032, 24, 64);
+    const bezelGeo = new THREE.TorusGeometry(0.49, 0.034, 24, 64);
     const bezelMesh = new THREE.Mesh(bezelGeo, chromeMat);
-    bezelMesh.position.set(0, -0.02, 0.31);
+    bezelMesh.position.set(0, -0.02, frontZ + 0.006);
     botGroup.add(bezelMesh);
 
     // 3. Obsidian Black Circular Face with Animated Orange LED Eyes
@@ -139,10 +141,13 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
     faceTexture.colorSpace = THREE.SRGBColorSpace;
     faceTexture.anisotropy = 4;
 
-    const faceGeo = new THREE.CircleGeometry(0.475, 64);
-    const faceMat = new THREE.MeshBasicMaterial({ map: faceTexture });
+    const faceGeo = new THREE.CircleGeometry(0.48, 64);
+    const faceMat = new THREE.MeshBasicMaterial({
+        map: faceTexture,
+        toneMapped: false
+    });
     const faceMesh = new THREE.Mesh(faceGeo, faceMat);
-    faceMesh.position.set(0, -0.02, 0.315);
+    faceMesh.position.set(0, -0.02, frontZ + 0.008);
     botGroup.add(faceMesh);
 
     // 4. Glossy Glass Dome Sheen over the Obsidian Face
@@ -150,17 +155,18 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
     const glassMat = new THREE.MeshPhysicalMaterial({
         color: 0x05070b,
         transparent: true,
-        opacity: 0.16,
+        opacity: 0.12,
+        depthWrite: false,
         metalness: 0.05,
         roughness: 0.03,
         clearcoat: 1.0,
         clearcoatRoughness: 0.02,
-        envMapIntensity: 1.8
+        envMapIntensity: 1.6
     });
     const glassDome = new THREE.Mesh(glassGeo, glassMat);
     glassDome.rotation.x = Math.PI / 2;
-    glassDome.scale.set(1, 0.35, 1);
-    glassDome.position.set(0, -0.02, 0.305);
+    glassDome.scale.set(1, 0.25, 1);
+    glassDome.position.set(0, -0.02, frontZ + 0.01);
     botGroup.add(glassDome);
 
     // Facial Expression State (3 distinct expressions: 'round', 'happy', 'wink')
