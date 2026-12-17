@@ -87,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
         closeChatBtn.addEventListener('click', () => {
             chatWindow.classList.add('hidden');
             petContainer.classList.remove('hidden');
+            if (window.setLoloMood) window.setLoloMood('happy', 1800);
         });
 
         const appendMessage = (content, role) => {

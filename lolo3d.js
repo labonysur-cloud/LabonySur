@@ -163,7 +163,7 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
     glassDome.position.set(0, -0.02, 0.305);
     botGroup.add(glassDome);
 
-    // Facial Expression State
+    // Facial Expression State (3 distinct expressions: 'round', 'happy', 'wink')
     let targetMouseX = 0;
     let targetMouseY = 0;
     let currentLookX = 0;
@@ -172,8 +172,90 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
     let blinkAmount = 0; // 0 = open, 1 = closed
     let nextBlinkTime = performance.now() + 2600;
     let blinkState = 'open'; // 'open' | 'closing' | 'opening'
+    let forcedMood = null; // null | 'round' | 'happy' | 'wink'
+    let autoWinkUntil = 0;
+    let nextAutoWinkTime = performance.now() + 7500;
 
-    function drawFace(lookX, lookY, blink, hovered) {
+    window.setLoloMood = (mood, durationMs = 0) => {
+        forcedMood = mood;
+        if (durationMs > 0) {
+            setTimeout(() => {
+                if (forcedMood === mood) forcedMood = null;
+            }, durationMs);
+        }
+    };
+
+    function drawRoundEye(ex, ey, eyeScaleY, lookX, lookY, hovered) {
+        fctx.save();
+        fctx.translate(ex, ey);
+        fctx.scale(hovered ? 1.06 : 1.0, eyeScaleY * (hovered ? 1.06 : 1.0));
+
+        // Outer orange LED glow
+        fctx.shadowColor = '#ff7b00';
+        fctx.shadowBlur = hovered ? 30 : 22;
+
+        const grad = fctx.createRadialGradient(0, -10, 6, 0, 0, 52);
+        grad.addColorStop(0, '#ffd15c');
+        grad.addColorStop(0.55, '#ff8800');
+        grad.addColorStop(1, '#ff4d00');
+
+        // Gol gol circular LED eye
+        fctx.beginPath();
+        fctx.arc(0, 0, 46, 0, Math.PI * 2);
+        fctx.fillStyle = grad;
+        fctx.fill();
+
+        // Expressive pupil tracking cursor inside the round eye
+        if (eyeScaleY > 0.32) {
+            fctx.shadowBlur = 0;
+            const px = lookX * 13;
+            const py = -lookY * 10;
+
+            fctx.beginPath();
+            fctx.arc(px, py, 19, 0, Math.PI * 2);
+            fctx.fillStyle = '#180900';
+            fctx.fill();
+
+            // Cute glossy LED catchlight
+            fctx.beginPath();
+            fctx.arc(px - 7, py - 8, 6.5, 0, Math.PI * 2);
+            fctx.fillStyle = 'rgba(255, 245, 210, 0.9)';
+            fctx.fill();
+        }
+        fctx.restore();
+    }
+
+    function drawArchEye(ex, ey, eyeScaleY, hovered) {
+        fctx.save();
+        fctx.translate(ex, ey);
+        fctx.scale(hovered ? 1.08 : 1.0, eyeScaleY * (hovered ? 1.08 : 1.0));
+
+        fctx.shadowColor = '#ff7b00';
+        fctx.shadowBlur = hovered ? 30 : 22;
+
+        const grad = fctx.createLinearGradient(0, -52, 0, 36);
+        grad.addColorStop(0, '#ffcc33');
+        grad.addColorStop(0.5, '#ff8800');
+        grad.addColorStop(1, '#ff5500');
+
+        fctx.beginPath();
+        fctx.arc(0, 12, 52, Math.PI * 1.06, Math.PI * 1.94, false);
+        fctx.arc(0, 26, 26, Math.PI * 1.92, Math.PI * 1.08, true);
+        fctx.closePath();
+        fctx.fillStyle = grad;
+        fctx.fill();
+
+        if (eyeScaleY > 0.4) {
+            fctx.shadowBlur = 0;
+            fctx.beginPath();
+            fctx.ellipse(-16, -22, 10, 4.5, -0.5, 0, Math.PI * 2);
+            fctx.fillStyle = 'rgba(255, 245, 200, 0.72)';
+            fctx.fill();
+        }
+        fctx.restore();
+    }
+
+    function drawFace(lookX, lookY, blink, hovered, now) {
         const w = faceCanvas.width;
         const h = faceCanvas.height;
         const cx = w / 2;
@@ -195,53 +277,37 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
         fctx.fill();
         fctx.restore();
 
-        // Eye & mouth offset from cursor tracking
-        const ox = lookX * 26;
-        const oy = -lookY * 18;
+        // Determine active expression among the 3 effects
+        let mood = 'round';
+        if (forcedMood) {
+            mood = forcedMood;
+        } else if (hovered) {
+            mood = 'happy';
+        } else if (now < autoWinkUntil) {
+            mood = 'wink';
+        }
+
+        const ox = lookX * 22;
+        const oy = -lookY * 16;
         const eyeScaleY = Math.max(0.08, 1 - blink * 0.92);
-        const eyeScaleHover = hovered ? 1.08 : 1.0;
+        const eyeY = cy - 22 + oy;
+        const eyeOffsetX = 92;
 
-        // Draw happy arched orange LED eyes (matching reference image)
-        const eyeY = cy - 18 + oy;
-        const eyeOffsetX = 96;
+        // Effect 1: 'round' (Gol Gol Eyes) | Effect 2: 'happy' (Arched ^ ^ Eyes) | Effect 3: 'wink' (Playful Wink)
+        if (mood === 'happy') {
+            drawArchEye(cx - eyeOffsetX + ox, eyeY + 4, eyeScaleY, hovered);
+            drawArchEye(cx + eyeOffsetX + ox, eyeY + 4, eyeScaleY, hovered);
+        } else if (mood === 'wink') {
+            drawRoundEye(cx - eyeOffsetX + ox, eyeY, eyeScaleY, lookX, lookY, hovered);
+            drawArchEye(cx + eyeOffsetX + ox, eyeY + 4, 1.0, hovered);
+        } else {
+            drawRoundEye(cx - eyeOffsetX + ox, eyeY, eyeScaleY, lookX, lookY, hovered);
+            drawRoundEye(cx + eyeOffsetX + ox, eyeY, eyeScaleY, lookX, lookY, hovered);
+        }
 
-        [-1, 1].forEach((side) => {
-            const ex = cx + side * eyeOffsetX + ox;
-            fctx.save();
-            fctx.translate(ex, eyeY);
-            fctx.scale(eyeScaleHover, eyeScaleY * eyeScaleHover);
-
-            // Outer LED glow
-            fctx.shadowColor = '#ff7b00';
-            fctx.shadowBlur = hovered ? 30 : 22;
-
-            const grad = fctx.createLinearGradient(0, -52, 0, 36);
-            grad.addColorStop(0, '#ffcc33');
-            grad.addColorStop(0.5, '#ff8800');
-            grad.addColorStop(1, '#ff5500');
-
-            // Thick crescent / arch eye shape
-            fctx.beginPath();
-            fctx.arc(0, 12, 54, Math.PI * 1.06, Math.PI * 1.94, false);
-            fctx.arc(0, 26, 28, Math.PI * 1.92, Math.PI * 1.08, true);
-            fctx.closePath();
-            fctx.fillStyle = grad;
-            fctx.fill();
-
-            // Crisp bright inner highlight dot on arch
-            if (eyeScaleY > 0.4) {
-                fctx.shadowBlur = 0;
-                fctx.beginPath();
-                fctx.ellipse(-18, -22, 11, 5, -0.5, 0, Math.PI * 2);
-                fctx.fillStyle = 'rgba(255, 245, 200, 0.72)';
-                fctx.fill();
-            }
-            fctx.restore();
-        });
-
-        // Cute glowing orange smile
+        // Cute glowing orange smile (adapts slightly to mood)
         fctx.save();
-        fctx.translate(cx + ox * 0.85, cy + 72 + oy * 0.85);
+        fctx.translate(cx + ox * 0.85, cy + 76 + oy * 0.85);
         fctx.shadowColor = '#ff6a00';
         fctx.shadowBlur = hovered ? 22 : 16;
 
@@ -250,10 +316,25 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
         mouthGrad.addColorStop(1, '#ff4d00');
 
         fctx.beginPath();
-        fctx.moveTo(-42, -4);
-        fctx.quadraticCurveTo(0, -10, 42, -4);
-        fctx.quadraticCurveTo(44, 34, 0, 36);
-        fctx.quadraticCurveTo(-44, 34, -42, -4);
+        if (mood === 'happy') {
+            // Big joyful open smile
+            fctx.moveTo(-44, -6);
+            fctx.quadraticCurveTo(0, -12, 44, -6);
+            fctx.quadraticCurveTo(46, 36, 0, 38);
+            fctx.quadraticCurveTo(-46, 36, -44, -6);
+        } else if (mood === 'wink') {
+            // Cute cheeky smirk/smile
+            fctx.moveTo(-34, 0);
+            fctx.quadraticCurveTo(4, 28, 38, -4);
+            fctx.quadraticCurveTo(22, 32, -10, 26);
+            fctx.quadraticCurveTo(-30, 20, -34, 0);
+        } else {
+            // Sweet friendly smile for gol gol eyes
+            fctx.moveTo(-32, 0);
+            fctx.quadraticCurveTo(0, 26, 32, 0);
+            fctx.quadraticCurveTo(20, 30, 0, 30);
+            fctx.quadraticCurveTo(-20, 30, -32, 0);
+        }
         fctx.closePath();
         fctx.fillStyle = mouthGrad;
         fctx.fill();
@@ -315,10 +396,16 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
             }
         }
 
-        drawFace(currentLookX, currentLookY, blinkAmount, isHovered);
+        // Periodic playful wink
+        if (!forcedMood && !isHovered && now >= nextAutoWinkTime) {
+            autoWinkUntil = now + 1300;
+            nextAutoWinkTime = now + 6500 + Math.random() * 4000;
+        }
+
+        drawFace(currentLookX, currentLookY, blinkAmount, isHovered, now);
         renderer.render(scene, camera);
     }
 
-    drawFace(0, 0, 0, false);
+    drawFace(0, 0, 0, false, performance.now());
     requestAnimationFrame(animate);
 })();
