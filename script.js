@@ -1,11 +1,51 @@
-﻿window.addEventListener('load', () => {
+﻿const loaderStartTime = performance.now();
+
+function hideLiquidLoader() {
     const loader = document.getElementById('loading-screen');
-    if (loader) {
+    if (!loader || loader.classList.contains('hidden')) return;
+    const elapsed = performance.now() - loaderStartTime;
+    const minDuration = 850;
+    const delay = Math.max(0, minDuration - elapsed);
+    setTimeout(() => {
         loader.classList.add('hidden');
-    }
-});
+    }, delay);
+}
+
+window.addEventListener('load', hideLiquidLoader);
+setTimeout(hideLiquidLoader, 3500);
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Mount 3D Liquid Silver Loading Screen
+    const loaderEl = document.getElementById('loading-screen');
+    if (loaderEl && !document.querySelector('script[data-liquid-loader]')) {
+        const loaderScript = document.createElement('script');
+        loaderScript.type = 'module';
+        loaderScript.src = 'liquid-loader.js';
+        loaderScript.setAttribute('data-liquid-loader', 'true');
+        document.body.appendChild(loaderScript);
+    }
+
+    // Subtle Scroll-Reveal for Futuristic Cards
+    const revealTargets = document.querySelectorAll(
+        '.bento-card, .project-card, .education-block, .stat-card, .cert-item, .activity-item, .paper-card, .research-entry, .resume-card'
+    );
+    if ('IntersectionObserver' in window && revealTargets.length > 0) {
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealTargets.forEach((el) => {
+            el.classList.add('reveal-item');
+            observer.observe(el);
+        });
+    }
 
     // Navbar scroll effect
     const navbar = document.querySelector('.navbar');

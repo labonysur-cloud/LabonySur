@@ -53,7 +53,8 @@
     </script>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="asset/fabicon.ico" type="image/x-icon">
+    <link rel="icon" href="asset/Chrome Labony Sur Star Logo.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="asset/Chrome Labony Sur Star Logo.png">
     <!-- Using Google Fonts for Serif typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,14 +67,11 @@
 <body>
 
     <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
-        <dotlottie-wc src="https://lottie.host/1c8afd84-988a-43c5-9c5a-47979ea773ff/ZPjI92xAHr.lottie" style="width: 300px;height: 300px" autoplay loop></dotlottie-wc>
-    </div>
+    <div id="loading-screen" class="loading-screen"></div>
 
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="logo">Labony Sur.</div>
+        <a href="index.html" class="logo"><img src="asset/Chrome Labony Sur Star Logo.png" alt="Labony Sur" class="nav-logo-mark"><span>Labony Sur.</span></a>
         <ul class="nav-links">
             <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
             <li><a href="about.html"><i class="fas fa-user"></i> About</a></li>
@@ -89,19 +87,63 @@
     <!-- Home / Hero Section -->
     <section id="home" class="hero-section">
         <div class="hero-grid">
-            <div class="hero-image">
-                <img src="asset/labony.jpg" alt="Labony Sur">
-            </div>
             <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <span class="pulse-dot"></span>
+                    <span>AI &amp; Biomedical Research Portfolio</span>
+                </div>
                 <h1>Labony Sur</h1>
-                <h2>AI &amp; Biomedical Research Undergraduate</h2>
-                <p>CSE Undergraduate at Daffodil International University specializing in Artificial Intelligence for biological &amp; biomedical data, computational biology, and knowledge-graph drug discovery.</p>
+                <h2>Computer Science &amp; Engineering Undergraduate</h2>
+                <p>Specializing in Artificial Intelligence for biological and biomedical data, computational biology, knowledge-graph drug discovery, and medical computer vision at Daffodil International University.</p>
                 <div class="hero-buttons">
                     <a href="research.html" class="btn btn-primary">Explore Research</a>
                     <a href="projects.html" class="btn btn-secondary">View Projects</a>
                     <a href="asset/Labony_Sur_Academic_CV_2027_Updated.pdf" download class="btn btn-secondary">Academic CV</a>
                 </div>
             </div>
+            <div class="hero-image">
+                <div class="hero-portrait-frame">
+                    <img src="asset/labony.jpg" alt="Labony Sur">
+                    <div class="hero-floating-badge">
+                        <span class="badge-kicker">Published Researcher</span>
+                        <span class="badge-title">Elsevier Data in Brief 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Futuristic Bento Highlights -->
+    <section class="content-wrapper bento-section">
+        <div class="bento-header">
+            <span class="section-eyebrow">01 / Featured Work</span>
+            <h3>Research &amp; Intelligent Systems</h3>
+        </div>
+        <div class="bento-grid">
+            <a href="research.html#banglavoice-paper" class="bento-card bento-featured">
+                <span class="bento-index">01 · Published</span>
+                <h4>BanglaVoice Dataset</h4>
+                <p>4,397 annotated Bangla sentences with 0.955 Fleiss' kappa and 93.10% F1-score in Elsevier Data in Brief.</p>
+                <span class="bento-link">Read Publication <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="research.html#bglc-kg-thesis" class="bento-card">
+                <span class="bento-index">02 · Undergrad Thesis</span>
+                <h4>BGLC-KG Drug Repurposing</h4>
+                <p>8,175-node heterogeneous NSCLC knowledge graph and Relational GraphSAGE (0.8919 OOF AUROC) with XAI.</p>
+                <span class="bento-link">View Thesis <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="research.html#osdr-muscle-replication" class="bento-card">
+                <span class="bento-index">03 · Bioinformatics</span>
+                <h4>NASA OSDR Transcriptomics</h4>
+                <p>Cross-mission evaluation of a 145-gene spaceflight skeletal-muscle signature across 12 OSDR studies.</p>
+                <span class="bento-link">View Analysis <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="research.html#thermoclip-dna" class="bento-card">
+                <span class="bento-index">04 · Molecular AI</span>
+                <h4>ThermoCLIP-DNA</h4>
+                <p>Dual-chemistry Cas9 and thermodynamic semantic retrieval with uncertainty-aware hairpin abstention.</p>
+                <span class="bento-link">View Prototype <i class="fas fa-arrow-right"></i></span>
+            </a>
         </div>
     </section>
 

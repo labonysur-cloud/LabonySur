@@ -52,7 +52,8 @@
     </script>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="asset/fabicon.ico" type="image/x-icon">
+    <link rel="icon" href="asset/Chrome Labony Sur Star Logo.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="asset/Chrome Labony Sur Star Logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -64,8 +65,10 @@
         /* Research page specific styles */
 
         .paper-card {
-            background: var(--color-surface);
+            background: linear-gradient(160deg, rgba(20, 27, 36, 0.85) 0%, rgba(11, 15, 20, 0.95) 100%);
             border: 1px solid var(--color-border);
+            border-radius: 14px;
+            overflow: hidden;
             transition: var(--transition);
         }
 
@@ -176,8 +179,9 @@
         }
 
         .rfilter-btn {
-            background: var(--color-surface);
+            background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--color-border);
+            border-radius: 999px;
             color: var(--color-text-light);
             padding: 8px 18px;
             font-size: 0.82rem;
@@ -210,8 +214,10 @@
         .research-entry {
             display: grid;
             grid-template-columns: 290px 1fr;
-            background: var(--color-surface);
+            background: linear-gradient(160deg, rgba(20, 27, 36, 0.85) 0%, rgba(11, 15, 20, 0.95) 100%);
             border: 1px solid var(--color-border);
+            border-radius: 14px;
+            overflow: hidden;
             transition: var(--transition);
         }
 
@@ -893,14 +899,11 @@
 <body>
 
     <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
-        <dotlottie-wc src="https://lottie.host/1c8afd84-988a-43c5-9c5a-47979ea773ff/ZPjI92xAHr.lottie" style="width: 300px;height: 300px" autoplay loop></dotlottie-wc>
-    </div>
+    <div id="loading-screen" class="loading-screen"></div>
 
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="logo">Labony Sur.</div>
+        <a href="index.html" class="logo"><img src="asset/Chrome Labony Sur Star Logo.png" alt="Labony Sur" class="nav-logo-mark"><span>Labony Sur.</span></a>
         <ul class="nav-links">
             <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
             <li><a href="about.html"><i class="fas fa-user"></i> About</a></li>
