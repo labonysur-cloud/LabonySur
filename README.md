@@ -1,93 +1,82 @@
-# 🌟 Labony Sur - Personal Portfolio & AI Hub
+# Labony Sur | AI & Biomedical Research Portfolio
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-red?style=for-the-badge&logo=netlify)](https://labonysur-cloud.github.io/LabonySur/)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/labonysur-cloud/LabonySur)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+[![Live Portfolio](https://img.shields.io/badge/Live-Portfolio-FF8A1F?style=for-the-badge&logo=vercel&logoColor=07090D)](https://labony-sur.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-labonysur--cloud-0D1117?style=for-the-badge&logo=github)](https://github.com/labonysur-cloud)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Labony%20Sur-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/labony-sur)
 
-> A highly decoupled, serverless, and interactive portfolio showcasing my journey as an aspiring AI Engineer & Full-Stack Developer. Features a custom glassmorphism coquette design and an embedded AI Assistant (Lolo) powered by Vercel Edge Functions.
+> Personal academic and engineering portfolio of **Labony Sur**, Computer Science and Engineering undergraduate at Daffodil International University specializing in Artificial Intelligence. Designed with an **Obsidian, Liquid Silver Chrome, and Amber LED** dark theme and an interactive **3D Silver Chrome Star AI Assistant (Lolo)** built with Three.js and Vercel Serverless Functions.
 
-![Portfolio Preview](asset/labony_profile.png)
-
-## 🏗️ Core Architecture (Portfolio)
-
-**Decoupled Client-Side Shell with Stateless Edge API Integration**
-- **Frontend Architecture**: Semantic DOM views (`index.html`, `education.html`, `projects.html`) driven by Vanilla ES6+ JS and CSS3 Variables.
-- **Conversational Layer (Lolo UI)**: A floating asynchronous event-driven engine processing client-side view states and network streams. 
-- **Serverless Edge Gateway**: API routing (`api/chat.js`) runs securely on Vercel Node.js Serverless Functions, isolating API keys (`GEMINI_API_KEY`) and injecting advanced system prompt instructions.
-- **Visual Design Tokens**: Coquette aesthetic using systematic CSS properties (`--bg-color: #ffe6f0`, `--text-color: #7a4a6b`) and hardware-accelerated pointer animations.
+<p align="center">
+  <img src="asset/labony.jpg" alt="Labony Sur" width="320" />
+</p>
 
 ---
 
-## 💻 Project Ecosystem
+## Research Profile & Interests
 
-This portfolio catalogs **10 major production assets** spanning AI/ML, full-stack frameworks, compiler design, and interactive games.
-
-### 1. Tingo-Bingo Social Media Network & Pet Gaming Hub
-*Architecture: Serverless Hybrid Framework*
-- **Stack**: Next.js 15+ (App Router), TypeScript, Tailwind CSS, Supabase (DB, Auth, Real-time), Cloudinary API, Firebase App Core.
-- **Database**: Normalized PostgreSQL schema. Automated triggers for analytics (`increment_likes`, `sync_comment_count`). Protected by Row-Level Security (RLS).
-- **Features**: State decay virtual pet mechanics, Pixel Cat Canvas Engine, Real-time database-synced mini-games, and an Asynchronous Geolocation SOS pipeline.
-
-### 2. ReviewReply_AI Business Engine
-*Architecture: Serverless Jamstack Model*
-- **Stack**: Vanilla JS, Node.js, Google Gemini API, Semantic HTML5, CSS3, Vercel Edge Networks.
-- **Features**: Generates contextually aware responses to customer reviews in seconds without a traditional backend. Includes a custom DOM form binding subroutine and robust API key shielding at the edge layer.
-
-### 3. Kotha (কথা) Programming Language (v0.2)
-*Architecture: Stack-Based Custom Bytecode VM*
-- **Stack**: C99, Flex, Bison, Python 3, Web-Native IDE.
-- **Features**: Custom language using Banglish keywords. Lexical Analysis (`lexer.l`) to AST to IR mapping executing on a custom 265+ opcode stack virtual machine with a built-in Mark-and-Sweep Garbage Collector.
-
-### 4. Linkieee AI Content Generator
-*Architecture: Parameter-Efficient Fine-Tuning (PEFT) Pipeline*
-- **Stack**: Python 3, PyTorch, Hugging Face (transformers, datasets), Gradio UI.
-- **Features**: English Expert uses TinyLlama (LoRA r=8), Bengali Expert uses mGPT. Implements strict Unicode regex filtering for Bengali dataset isolation and uses BitsAndBytes quantization (NF4).
-
-### 5. Wiki AI Offline Assistant Engine
-*Architecture: CPU-Friendly Desktop Voice Assistant*
-- **Stack**: Python 3, Faster-Whisper (STT), Edge-TTS, MySQL, Pandas & NumPy.
-- **Features**: Wake word detection, keyword-overlap similarity metric over localized CSVs via NumPy, multi-threaded timers, and OS subprocess application bindings running 100% offline.
-
-### 6. Case011 Retro Detective Simulator
-*Architecture: Modular Single-Page Web App (Serverless Simulation)*
-- **Stack**: Pure Vanilla JS (ES6+), Web Audio API, HTML5, CSS3.
-- **Features**: Procedural narrative generation via a stochastic blueprint matrix, persistent serialization via `localStorage`, proximity radar simulation telemetry, and Web Audio API-generated synthetic low-frequency drone ambience.
-
-### 7. My Store E-Commerce Platform
-*Architecture: Multi-Page Application (MPA)*
-- **Stack**: Vanilla PHP, MySQL (via PDO), HTML5, CSS3, JS.
-- **Features**: High-security RBAC structures, PDO parameterization against SQLi, HTML sanitization, and a robust cart & order relational tracking schema.
-
-### 8. Cupid's Radio Audio Platform
-*Architecture: Offline-First Progressive Web Application (PWA)*
-- **Stack**: Vanilla JS, HTML5 Audio Context Engine, CSS3, Service Worker API.
-- **Features**: Service Worker cache pre-staging, stale-while-revalidate network strategy, native standalone OS wrapping, and hardware-accelerated aesthetic coquette layout controls.
-
-### 9. Kawaii Art Generator
-*Architecture: Single-Page Application Layout Engine*
-- **Stack**: Semantic HTML5, CSS3 Custom Properties, Vanilla JS.
-- **Features**: Immediate-mode client-side rendering pipeline without a backend. Layer-ordered composition merging pixel data into local PNG/JPEG export anchors.
-
-### 10. Fun/Creative Physics Games
-- **Newton's Apple Game**: HTML5 Canvas physics engine evaluating gravity tracking.
-- **Classic Snake Game**: Responsive 2D Canvas coordinate mapping.
+- **Focus:** Artificial intelligence for biological and biomedical data, machine learning and deep learning, computational biology and bioinformatics, biomedical knowledge graphs and computational drug discovery, medical imaging and computer vision.
+- **Education:** B.Sc. in Computer Science and Engineering (AI Specialization), Daffodil International University (May 2023 to June 2027 Expected) | CGPA: 3.15/4.00 (130.50 earned credits through Summer 2026).
+- **Academic CV:** [`asset/Labony_Sur_Academic_CV_2027_Updated.pdf`](asset/Labony_Sur_Academic_CV_2027_Updated.pdf)
 
 ---
 
-## 📱 Connect With Me
+## Publications & Research Experience
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/labony-sur)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-black?style=for-the-badge&logo=github)](https://github.com/labonysur-cloud)
+### 1. BanglaVoice (Published Journal Article)
+- **Title:** *BanglaVoice: A curated sentence-level annotated dataset for active, passive, and middle voice in Bangla with baseline classification benchmarks*
+- **Venue:** *Data in Brief*, Elsevier, Volume 68, Article 113078 (2026) | DOI: `10.1016/j.dib.2026.113078`
+- **Role:** Third Author (Investigation, validation, data curation, writing - review and editing)
+- **Highlights:** 4,397 annotated Bangla sentences across Active, Passive, and Middle voice; Fleiss' kappa = 0.955; LinearSVC achieved 93.18% accuracy, 93.10% F1-score, and 0.989 micro-AUC.
 
-## 📧 Contact
+### 2. OSDR Muscle Signature Replication (Manuscript in Preparation)
+- **Title:** *Limited cross-mission reproducibility and muscle-dependent heterogeneity of a spaceflight-associated skeletal-muscle transcriptomic signature in mice*
+- **Authors:** Labony Sur (Lead Author), Souvik Sen, Aupurba Sarker
+- **Repository:** [`osdr-muscle-signature-replication`](https://github.com/labonysur-cloud/osdr-muscle-signature-replication)
+- **Highlights:** Secondary analysis of 12 NASA OSDR/GeneLab bulk RNA-seq studies; derived 145-gene S1 signature from RR-1 gastrocnemius and soleus; RR-4 quadriceps (4 vs 4) AUC = 1.00, Hedges' g = 2.39, exact p = 0.0286; extended to RR-23, hindlimb-unloading, and human tissue-chip OSD-684.
 
-- **Email**: labonysur473@gmail.com
-- **University Email**: sur2305101473@diu.edu.bd
-- **Location**: Dhaka, Bangladesh
+### 3. BGLC-KG: Personalized Lung Cancer Drug Repurposing (Ongoing Undergraduate Thesis)
+- **Authors:** Labony Sur, Aupurba Sarker (Daffodil International University FYDP)
+- **Repository:** [`-Personalized-Lung-Cancer-KG-Repurposing`](https://github.com/labonysur-cloud/-Personalized-Lung-Cancer-KG-Repurposing)
+- **Highlights:** Heterogeneous NSCLC biomedical knowledge graph (8,175 nodes, 39,535 edges across 9 node and 9 relation types). `BGLCRelationalGraphSAGE` (1,024-bit Morgan + 480-dim ESM-2) achieved 0.8919 OOF AUROC and 0.8027 AP, scoring 17,950 novel pairs across 1,689 AACR GENIE patients with multi-hop BFS path and Integrated Gradients XAI.
+
+### 4. ThermoCLIP-DNA: DNA-Based Semantic Search (Ongoing Exploratory Prototype)
+- **Repository:** [`DNA-Based-Semantic-Search`](https://github.com/labonysur-cloud/DNA-Based-Semantic-Search)
+- **Highlights:** Dual-channel encoder mapping sentence embeddings to DNA-like representations (20-nt Cas9 channel + 80-nt hybridization channel) with Gumbel-Softmax, SantaLucia thermodynamics, MC Dropout hairpin abstention (0.832 OOD AUROC), and simulated BALD active-learning calibration.
 
 ---
 
-<div align="center">
-  <p><strong>Built with ❤️ by Labony Sur</strong></p>
-  <p>Bridging the gap between academic theory and intelligent systems</p>
-</div>
+## Selected Technical & Creative Projects
+
+### Academic & Course Projects
+- **Flying Bird 2D** ([Repo](https://github.com/labonysur-cloud/flyingbird)): C++ and OpenGL (FreeGLUT) 2D side-scrolling game with procedural primitive rendering, multi-layer parallax scrolling, and keyframe wing animation.
+- **Kotha (v0.2)** ([Repo](https://github.com/labonysur-cloud/Kotha0.2)): Banglish-syntax compiled language built with C99, Flex, Bison, a 265+ opcode stack VM, Mark-and-Sweep GC, and a web IDE.
+- **My Store E-Commerce Platform** ([Repo](https://github.com/labonysur-cloud/mystore)): Normalized 20+ table MySQL and PHP (PDO) application with bcrypt auth, OTP verification, and admin management.
+
+### Engineering & AI Applications
+- **Histopathological Image Classification** ([Repo](https://github.com/labonysur-cloud/Histopathological-Image-Classification)): Lung and colon cancer classification on LC25000 (25,000 images) using CLAHE, Gaussian Blur, Otsu thresholding, and EfficientNetB0 (97.84% validation accuracy).
+- **Hand Gesture Control v2.0** ([Repo](https://github.com/labonysur-cloud/hand_gesture_control)): Touchless Windows 10/11 PC controller using Python, MediaPipe Tasks API, and OpenCV.
+- **TingoBingo** ([Live](https://tingo-bingo.vercel.app/) | [Repo](https://github.com/labonysur-cloud/Tingo-Bingo)): Full-stack pet social network and marketplace built with Next.js 16, React 19, Supabase, and Firebase Auth.
+- **ReviewReply AI** ([Live](https://review-reply-ai-eta.vercel.app/) | [Repo](https://github.com/labonysur-cloud/ReviewReply_AI)): Client-side AI review response generator with 22-language support and analytics.
+- **Linkieee** ([Notebook](https://github.com/labonysur-cloud/Dashboard-/blob/main/Linkieee.ipynb)) & **Wiki AI** ([Repo](https://github.com/labonysur-cloud/wiki/tree/master)): LoRA fine-tuned content generator and offline Windows voice assistant.
+
+### Creative Web Apps & Games
+- **Scribbleee** ([Live](https://scribbleee.vercel.app) | [Repo](https://github.com/labonysur-cloud/Scribbleee)): Neo-Brutalist bilingual (English and Bangla) browser font studio exporting TTF, OTF, and WOFF files with a zero-database GitHub archive.
+- **Cosmic Origin** ([Live](https://cosmic-sand.vercel.app) | [Repo](https://github.com/labonysur-cloud/cosmic)): Personalized astronomical birth-date newspaper generator using Next.js 15, NASA/Hubble archives, Landsat imagery, and Wayback Machine.
+- **Case011**, **Cupid's Radio**, **Kawaii Painter**, **Butterfly Timer**, **Newton's Apple**, and **Classic Snake**.
+
+---
+
+## Portfolio Architecture & 3D Lolo Bot
+
+- **Frontend:** Responsive multi-page architecture (`index.html`, `about.html`, `education.html`, `projects.html`, `research.html`, `certifications.html`, `activities.html`, `contact.html`) styled with `style.css` using CSS custom properties (`#07090D` Obsidian Void, `#0D1117` Elevated Carbon, `#E6EDF5` Liquid Chrome, `#FF8A1F` Amber LED).
+- **3D Interactive Mascot (`lolo3d.js`):** Real-time Three.js silver chrome 5-point star with `MeshPhysicalMaterial` + `RoomEnvironment`, obsidian circular face, and animated orange LED `CanvasTexture` eyes featuring 3 facial expressions (`round`, `happy`, `wink`), natural blinking, floating motion, and cursor tracking.
+- **Serverless AI Gateway (`api/chat.js`):** Node.js Vercel Serverless Function powering Lolo's chat assistant.
+
+---
+
+## Contact
+
+- **Email:** labonysur473@gmail.com | sur2305101473@diu.edu.bd
+- **Location:** Dhaka, Bangladesh
+- **LinkedIn:** [linkedin.com/in/labony-sur](https://www.linkedin.com/in/labony-sur)
+- **GitHub:** [github.com/labonysur-cloud](https://github.com/labonysur-cloud)
