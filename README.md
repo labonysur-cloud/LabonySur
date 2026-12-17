@@ -78,7 +78,6 @@ This portfolio catalogs **10 major production assets** spanning AI/ML, full-stac
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/labony-sur)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-black?style=for-the-badge&logo=github)](https://github.com/labonysur-cloud)
-[![Facebook](https://img.shields.io/badge/Facebook-Connect-1877F2?style=for-the-badge&logo=facebook)](https://www.facebook.com/profile.php?id=61576985886759)
 
 ## 📧 Contact
 

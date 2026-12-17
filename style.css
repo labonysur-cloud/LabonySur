@@ -1,11 +1,15 @@
 :root {
-    --color-primary: #D71414;
-    /* Bold Red */
-    --color-primary-dark: #A60F0F;
-    --color-bg: #FFFFFF;
-    --color-text: #1A1A1A;
-    --color-text-light: #4A4A4A;
-    --color-border: #E5E5E5;
+    --color-primary: #143D36;
+    /* Deep Emerald-Teal */
+    --color-primary-dark: #0C2924;
+    --color-accent: #B89356;
+    /* Champagne Gold */
+    --color-bg: #FAF8F4;
+    /* Warm Architectural Ivory */
+    --color-text: #121619;
+    /* Midnight Obsidian */
+    --color-text-light: #565D64;
+    --color-border: #E5DFD3;
 
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Lora', serif;
@@ -62,7 +66,9 @@ a {
     justify-content: space-between;
     align-items: center;
     padding: 20px 5%;
-    background: rgba(255, 255, 255, 0.98);
+    background: rgba(250, 248, 244, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--color-border);
     z-index: 1000;
 }
@@ -168,15 +174,14 @@ a {
 }
 
 .hero-image img {
-    max-width: 100%;
-    height: auto;
-    max-height: 550px;
-    /* Control max height */
-    object-fit: contain;
-    filter: drop-shadow(20px 20px 0px rgba(215, 20, 20, 0.1));
-    /* Creating a solid shadow effect */
-    border-radius: 4px;
-    /* Slight radius */
+    width: 100%;
+    max-width: 420px;
+    height: 520px;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 1px solid var(--color-border);
+    box-shadow: 18px 18px 0px rgba(184, 147, 86, 0.22), 0 24px 48px rgba(18, 22, 25, 0.14);
+    border-radius: 6px;
 }
 
 .btn {
@@ -205,7 +210,8 @@ a {
 }
 
 .btn-secondary:hover {
-    background-color: #FFF0F0;
+    background-color: rgba(20, 61, 54, 0.08);
+    border-color: var(--color-accent);
 }
 
 /* Sections Global */
@@ -250,7 +256,7 @@ a {
 .about-image img {
     width: 100%;
     border-radius: 8px;
-    box-shadow: 20px 20px 0px rgba(215, 20, 20, 0.05);
+    box-shadow: 20px 20px 0px rgba(20, 61, 54, 0.05);
     /* Subtle brand shadow */
 }
 
@@ -371,7 +377,7 @@ a {
 
 .stat-card:hover {
     border-color: var(--color-primary);
-    box-shadow: 0 5px 20px rgba(215, 20, 20, 0.05);
+    box-shadow: 0 5px 20px rgba(20, 61, 54, 0.05);
 }
 
 .stat-header {
@@ -573,7 +579,7 @@ a {
 .project-link:hover {
     background-color: var(--color-primary-dark);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(215, 20, 20, 0.3);
+    box-shadow: 0 5px 15px rgba(20, 61, 54, 0.3);
 }
 
 .project-link i {
@@ -893,7 +899,7 @@ a {
     align-items: center;
     gap: 30px;
     border-radius: 8px;
-    box-shadow: 0 10px 40px rgba(215, 20, 20, 0.1);
+    box-shadow: 0 10px 40px rgba(20, 61, 54, 0.1);
     transition: var(--transition);
     position: relative;
     overflow: hidden;
@@ -911,7 +917,7 @@ a {
 
 .resume-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 50px rgba(215, 20, 20, 0.15);
+    box-shadow: 0 15px 50px rgba(20, 61, 54, 0.15);
 }
 
 .resume-icon {
@@ -969,7 +975,7 @@ a {
 .resume-mini-card {
     margin-top: 40px;
     padding: 30px;
-    background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+    background: linear-gradient(135deg, #f3f7f6 0%, #fff 100%);
     border: 2px solid var(--color-primary);
     border-radius: 8px;
     text-align: center;
@@ -978,7 +984,7 @@ a {
 
 .resume-mini-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(215, 20, 20, 0.15);
+    box-shadow: 0 10px 30px rgba(20, 61, 54, 0.15);
 }
 
 .resume-mini-header {
