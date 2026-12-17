@@ -1,0 +1,20 @@
+{
+  "name": "Labony Sur | AI & Biomedical Research Portfolio",
+  "short_name": "Labony Sur",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090D",
+  "theme_color": "#FF8A1F",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
