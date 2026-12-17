@@ -878,7 +878,7 @@
         }
 
         @media (max-width: 768px) {
-            .paper-card-hero { grid-template-columns: 1fr; }
+            .paper-card-hero { grid-template-columns: minmax(0, 1fr); }
             .paper-card-hero .paper-img-wrapper { border-right: none; border-bottom: 1px solid var(--color-border); }
             .paper-card-hero .paper-preview-img { min-height: 200px; max-height: 220px; }
             .paper-card-hero .paper-body { padding: 20px 18px; }
@@ -892,9 +892,11 @@
             .research-stats-bar { flex-direction: column; }
             .rstat { border-right: none; border-bottom: 1px solid var(--color-border); }
             .rstat:last-child { border-bottom: none; }
-            .research-entry { grid-template-columns: 1fr; }
+            .research-entry { grid-template-columns: minmax(0, 1fr); }
             .research-entry-media { border-right: none; border-bottom: 1px solid var(--color-border); }
             .research-entry-body { padding: 20px 18px; }
+            .entry-footer { flex-direction: column; align-items: flex-start; }
+            .rfilter-btn { padding: 7px 14px; font-size: 0.76rem; }
         }
     </style>
 </head>
