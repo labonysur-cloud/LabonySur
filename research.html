@@ -77,11 +77,68 @@
 
         .paper-preview-img {
             width: 100%;
-            height: 300px;
+            height: 210px;
             object-fit: cover;
             display: block;
             border-bottom: 1px solid var(--color-border);
             transition: transform 0.4s ease;
+        }
+
+        .paper-card-hero {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .paper-card-hero .paper-img-wrapper {
+            border-right: 1px solid var(--color-border);
+            background: #fafafa;
+        }
+
+        .paper-card-hero .paper-preview-img {
+            height: 100%;
+            min-height: 240px;
+            border-bottom: none;
+        }
+
+        .paper-card-hero .paper-body {
+            padding: 24px 28px;
+        }
+
+        .paper-card-hero .paper-body h2 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .paper-card-hero .paper-meta-row {
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .paper-card-hero .paper-authors {
+            margin-bottom: 14px;
+        }
+
+        .paper-card-hero .paper-abstract {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .paper-card-bottom {
+            padding: 18px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: #fcfcfc;
+        }
+
+        .paper-compact-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .paper-preview-img.contain {
@@ -811,6 +868,11 @@
         }
 
         @media (max-width: 768px) {
+            .paper-card-hero { grid-template-columns: 1fr; }
+            .paper-card-hero .paper-img-wrapper { border-right: none; border-bottom: 1px solid var(--color-border); }
+            .paper-card-hero .paper-preview-img { min-height: 200px; max-height: 220px; }
+            .paper-card-hero .paper-body { padding: 20px 18px; }
+            .paper-card-bottom { padding: 16px 18px; }
             .paper-body { padding: 22px 18px; }
             .citation-section { padding: 18px 18px; }
             .model-table-section { padding: 0 18px 22px; }
@@ -898,131 +960,60 @@
         <!-- Paper 1: BanglaVoice -->
         <article class="paper-card" id="banglavoice-paper" data-category="published">
 
-            <!-- Preview Image -->
-            <div class="paper-img-wrapper">
-                <img src="asset/1-s2.0-S2352340926006268-gr3_lrg.jpg"
-                     alt="BanglaVoice paper figure - dataset class distribution and model benchmark results"
-                     class="paper-preview-img">
-                <span class="paper-journal-badge">
-                    <i class="fas fa-book-open"></i> Data in Brief &middot; Elsevier
-                </span>
-                <span class="paper-year-badge">2026</span>
+            <div class="paper-card-hero">
+                <!-- Preview Image -->
+                <div class="paper-img-wrapper">
+                    <img src="asset/1-s2.0-S2352340926006268-gr3_lrg.jpg"
+                         alt="BanglaVoice paper figure - dataset class distribution and model benchmark results"
+                         class="paper-preview-img">
+                    <span class="paper-journal-badge">
+                        <i class="fas fa-book-open"></i> Data in Brief &middot; Elsevier
+                    </span>
+                    <span class="paper-year-badge">2026</span>
+                </div>
+
+                <!-- Paper Body -->
+                <div class="paper-body">
+                    <h2>
+                        <a href="https://www.sciencedirect.com/science/article/pii/S2352340926006268?via%3Dihub"
+                           target="_blank" rel="noopener noreferrer">
+                            BanglaVoice: A Curated Sentence-Level Annotated Dataset for Active, Passive, and Middle Voice in Bangla with Baseline Classification Benchmarks
+                        </a>
+                    </h2>
+
+                    <!-- Meta row -->
+                    <div class="paper-meta-row">
+                        <span class="paper-meta-item"><strong>Journal:</strong> Data in Brief (Elsevier)</span>
+                        <span class="paper-meta-item"><strong>Year:</strong> 2026</span>
+                        <span class="paper-meta-item"><strong>Status:</strong> Journal Pre-proof</span>
+                    </div>
+
+                    <!-- Authors -->
+                    <div class="paper-authors">
+                        <span class="author-chip">Md. Jahidul Alam</span>
+                        <span class="author-chip">Zannatul Mawa Koli</span>
+                        <span class="author-chip me"><i class="fas fa-star"></i> Labony Sur</span>
+                        <span class="author-chip">Zahara Al Zarin</span>
+                        <span class="author-chip">Most. Hasna Hena</span>
+                        <span class="author-chip">Tapasy Rabeya</span>
+                    </div>
+
+                    <!-- Abstract -->
+                    <p class="paper-abstract">
+                        Curated sentence-level corpus of <strong>4,397 unique Bangla sentences</strong> across Active (33.19%), Passive (34.82%), and Middle (31.99%) voice from public portals (2023–2025), achieving <strong>Fleiss' kappa = 0.955</strong> across 3 annotators and <strong>93.1% F1-score</strong> (AUC 0.989) with LinearSVC.
+                    </p>
+
+                    <div class="paper-compact-metrics">
+                        <span class="metric-pill"><strong>4,397</strong> Sentences</span>
+                        <span class="metric-pill"><strong>k = 0.955</strong> Fleiss' Kappa</span>
+                        <span class="metric-pill"><strong>93.1%</strong> Best F1</span>
+                        <span class="metric-pill"><strong>0.989</strong> AUC</span>
+                    </div>
+                </div>
             </div>
 
-            <!-- Paper Body -->
-            <div class="paper-body">
-
-                <h2>
-                    <a href="https://www.sciencedirect.com/science/article/pii/S2352340926006268?via%3Dihub"
-                       target="_blank" rel="noopener noreferrer">
-                        BanglaVoice: A Curated Sentence-Level Annotated Dataset for Active, Passive, and Middle Voice in Bangla with Baseline Classification Benchmarks
-                    </a>
-                </h2>
-
-                <!-- Meta row -->
-                <div class="paper-meta-row">
-                    <span class="paper-meta-item"><strong>Journal:</strong> Data in Brief</span>
-                    <span class="paper-meta-item"><strong>Publisher:</strong> Elsevier</span>
-                    <span class="paper-meta-item"><strong>Year:</strong> 2026</span>
-                    <span class="paper-meta-item"><strong>Status:</strong> Journal Pre-proof</span>
-                </div>
-
-                <!-- Authors -->
-                <div class="paper-authors">
-                    <span class="author-chip">Md. Jahidul Alam</span>
-                    <span class="author-chip">Zannatul Mawa Koli</span>
-                    <span class="author-chip me"><i class="fas fa-star"></i> Labony Sur</span>
-                    <span class="author-chip">Zahara Al Zarin</span>
-                    <span class="author-chip">Most. Hasna Hena</span>
-                    <span class="author-chip">Tapasy Rabeya</span>
-                </div>
-
-                <!-- Abstract -->
-                <p class="paper-abstract">
-                    BanglaVoice is a curated, sentence-level annotated corpus of <strong>4,397 unique Bangla sentences</strong> spanning three grammatical voice categories (Active, Passive, and Middle), designed to advance Bangla NLP research. Data was sourced from major public portals (Prothom Alo, Kishor Alo, Sachalayatan, Kobitaclub) spanning 2023 to 2025. An independent 3-annotator labeling process with majority-voting achieved an exceptional inter-annotator agreement of <strong>Fleiss' kappa = 0.955</strong>. Character-level TF-IDF features (3 to 5 gram) fed into baseline classifiers, with LinearSVC achieving a top F1-score of <strong>93.1%</strong> and AUC of 0.989, demonstrating near-human classification performance.
-                </p>
-
-                <!-- My Contributions -->
-                <div class="my-contributions">
-                    <h4>Labony Sur's Contributions</h4>
-                    <div class="contributions-list">
-                        <span class="contrib-tag">Data Curation</span>
-                        <span class="contrib-tag">Annotation</span>
-                        <span class="contrib-tag">Validation</span>
-                        <span class="contrib-tag">Writing - Review &amp; Editing</span>
-                    </div>
-                </div>
-
-                <!-- Key Stats -->
-                <div class="paper-stats-strip">
-                    <div class="pstat">
-                        <span class="pstat-val highlight">4,397</span>
-                        <span class="pstat-label">Total Sentences</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val">k = 0.955</span>
-                        <span class="pstat-label">Fleiss' Kappa</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val highlight">93.1%</span>
-                        <span class="pstat-label">Best F1-Score</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val">3,234</span>
-                        <span class="pstat-label">Unique Tokens</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val">0.989</span>
-                        <span class="pstat-label">AUC (micro-avg)</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val highlight">Open</span>
-                        <span class="pstat-label">Access Dataset</span>
-                    </div>
-                </div>
-
-                <!-- Class Distribution -->
-                <div class="class-distribution">
-                    <h4>Dataset Class Distribution</h4>
-                    <div class="dist-bar-group">
-                        <div class="dist-bar-row">
-                            <span class="dist-bar-label" style="color:#2563eb;">Active</span>
-                            <div class="dist-bar-track">
-                                <div class="dist-bar-fill active-class" style="width:33.19%"></div>
-                            </div>
-                            <span class="dist-bar-pct">33.19%</span>
-                        </div>
-                        <div class="dist-bar-row">
-                            <span class="dist-bar-label" style="color:var(--color-primary);">Passive</span>
-                            <div class="dist-bar-track">
-                                <div class="dist-bar-fill passive-class" style="width:34.82%"></div>
-                            </div>
-                            <span class="dist-bar-pct">34.82%</span>
-                        </div>
-                        <div class="dist-bar-row">
-                            <span class="dist-bar-label" style="color:#2d7a4f;">Middle</span>
-                            <div class="dist-bar-track">
-                                <div class="dist-bar-fill middle-class" style="width:31.99%"></div>
-                            </div>
-                            <span class="dist-bar-pct">31.99%</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tags -->
-                <div class="paper-tags">
-                    <span class="tag">NLP</span>
-                    <span class="tag">Bangla</span>
-                    <span class="tag">Dataset</span>
-                    <span class="tag">Voice Classification</span>
-                    <span class="tag">Machine Learning</span>
-                    <span class="tag">TF-IDF</span>
-                    <span class="tag">LinearSVC</span>
-                    <span class="tag">Annotation</span>
-                    <span class="tag">Elsevier</span>
-                </div>
-
-                <!-- Action Buttons -->
+            <!-- Compact Actions & Tags Bar -->
+            <div class="paper-card-bottom">
                 <div class="paper-actions">
                     <a href="https://www.sciencedirect.com/science/article/pii/S2352340926006268?via%3Dihub"
                        target="_blank" rel="noopener noreferrer"
@@ -1038,15 +1029,31 @@
                         <i class="fas fa-quote-left"></i> Cite
                     </button>
                 </div>
+                <div class="entry-tags">
+                    <span class="tag">NLP</span>
+                    <span class="tag">Bangla</span>
+                    <span class="tag">Dataset</span>
+                    <span class="tag">LinearSVC</span>
+                    <span class="tag">Elsevier</span>
+                </div>
             </div>
 
-            <!-- Model Performance Table (Collapsible) -->
+            <!-- Model Performance & Contributions (Collapsible) -->
             <div class="citation-section" style="border-top: 1px solid var(--color-border); background: #fff;">
                 <button class="citation-toggle-btn" id="bench-toggle-btn">
-                    <i class="fas fa-chart-bar"></i> Baseline Model Benchmark Results (6 Models)
+                    <i class="fas fa-chart-bar"></i> Contributions, Class Distribution &amp; Model Benchmarks (6 Models)
                     <i class="fas fa-chevron-down" id="bench-chevron" style="transition:transform 0.2s;"></i>
                 </button>
                 <div id="bench-box" style="display:none; margin-top: 18px; overflow-x:auto;">
+                    <div class="my-contributions" style="margin-bottom: 18px;">
+                        <h4>Labony Sur's Contributions</h4>
+                        <div class="contributions-list">
+                            <span class="contrib-tag">Data Curation</span>
+                            <span class="contrib-tag">Annotation</span>
+                            <span class="contrib-tag">Validation</span>
+                            <span class="contrib-tag">Writing - Review &amp; Editing</span>
+                        </div>
+                    </div>
                     <table class="perf-table">
                         <thead>
                             <tr>
@@ -1202,7 +1209,7 @@
                         </a>
                     </h4>
                     <div class="entry-authors">
-                        <strong>Labony Sur</strong> &middot; Final Year Design Project (FYDP)
+                        <strong>Labony Sur</strong>, Aupurba Sarker &middot; Final Year Design Project (FYDP)
                     </div>
                     <p class="entry-summary">
                         End-to-end NSCLC drug repurposing platform integrating AACR GENIE, Open Targets, ChEMBL, STRING PPI, Reactome, GDSC2, and PRISM into an 8,175-node, 39,535-edge Knowledge Graph. Trains BGLCRelationalGraphSAGE (Morgan + ESM-2 embeddings) to score 17,950 novel pairs across 1,689 patients with BFS path and Integrated Gradients XAI.
