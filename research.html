@@ -110,6 +110,190 @@
             background: #0f766e;
         }
 
+        /* Filter pills */
+        .research-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+
+        .rfilter-btn {
+            background: #fff;
+            border: 1px solid var(--color-border);
+            color: var(--color-text-light);
+            padding: 8px 18px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .rfilter-btn:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .rfilter-btn.active {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: #fff;
+        }
+
+        /* Clean horizontal editorial cards for ongoing & in-prep research */
+        .research-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .research-entry {
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            background: #fff;
+            border: 1px solid var(--color-border);
+            transition: var(--transition);
+        }
+
+        .research-entry:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
+            border-color: var(--color-primary);
+        }
+
+        .research-entry-media {
+            background: #fafafa;
+            border-right: 1px solid var(--color-border);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .research-entry-media img {
+            width: 100%;
+            height: 210px;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .research-entry:hover .research-entry-media img {
+            transform: scale(1.03);
+        }
+
+        .research-entry-body {
+            padding: 24px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .entry-top-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #fff;
+        }
+
+        .status-pill.in-prep { background: #1f2937; }
+        .status-pill.ongoing { background: #2563eb; }
+        .status-pill.prototype { background: #0f766e; }
+
+        .entry-domain {
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+            font-weight: 600;
+        }
+
+        .research-entry-body h4 {
+            font-size: 1.2rem;
+            line-height: 1.38;
+            font-family: var(--font-heading);
+            color: var(--color-text);
+            margin: 0;
+        }
+
+        .research-entry-body h4 a {
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .research-entry-body h4 a:hover {
+            color: var(--color-primary);
+        }
+
+        .entry-authors {
+            font-size: 0.84rem;
+            color: var(--color-text-light);
+        }
+
+        .entry-authors strong {
+            color: var(--color-primary);
+        }
+
+        .entry-summary {
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: var(--color-text-light);
+            margin: 0;
+        }
+
+        .entry-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .metric-pill {
+            background: #f8f8f8;
+            border: 1px solid var(--color-border);
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            color: var(--color-text);
+        }
+
+        .metric-pill strong {
+            color: var(--color-primary);
+        }
+
+        .entry-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 8px;
+            border-top: 1px solid #f0f0f0;
+            margin-top: auto;
+        }
+
+        .entry-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .research-hidden {
+            display: none !important;
+        }
+
         .paper-card:hover .paper-preview-img {
             transform: scale(1.02);
         }
@@ -636,6 +820,9 @@
             .research-stats-bar { flex-direction: column; }
             .rstat { border-right: none; border-bottom: 1px solid var(--color-border); }
             .rstat:last-child { border-bottom: none; }
+            .research-entry { grid-template-columns: 1fr; }
+            .research-entry-media { border-right: none; border-bottom: 1px solid var(--color-border); }
+            .research-entry-body { padding: 20px 18px; }
         }
     </style>
 </head>
@@ -697,11 +884,19 @@
             </div>
         </div>
 
+        <!-- Filter Pills -->
+        <div class="research-filter-bar" role="tablist" aria-label="Filter research by status">
+            <button class="rfilter-btn active" data-filter="all">All (4)</button>
+            <button class="rfilter-btn" data-filter="published">Published (1)</button>
+            <button class="rfilter-btn" data-filter="in-prep">Manuscript in Prep (1)</button>
+            <button class="rfilter-btn" data-filter="ongoing">Ongoing &amp; Prototypes (2)</button>
+        </div>
+
         <!-- Section Header -->
-        <h3 class="category-header">Journal Articles</h3>
+        <h3 class="category-header" data-section="published">Journal Articles</h3>
 
         <!-- Paper 1: BanglaVoice -->
-        <article class="paper-card" id="banglavoice-paper">
+        <article class="paper-card" id="banglavoice-paper" data-category="published">
 
             <!-- Preview Image -->
             <div class="paper-img-wrapper">
@@ -845,10 +1040,13 @@
                 </div>
             </div>
 
-            <!-- Model Performance Table -->
-            <div class="model-table-section">
-                <h4>Baseline Model Benchmark Results</h4>
-                <div style="overflow-x:auto;">
+            <!-- Model Performance Table (Collapsible) -->
+            <div class="citation-section" style="border-top: 1px solid var(--color-border); background: #fff;">
+                <button class="citation-toggle-btn" id="bench-toggle-btn">
+                    <i class="fas fa-chart-bar"></i> Baseline Model Benchmark Results (6 Models)
+                    <i class="fas fa-chevron-down" id="bench-chevron" style="transition:transform 0.2s;"></i>
+                </button>
+                <div id="bench-box" style="display:none; margin-top: 18px; overflow-x:auto;">
                     <table class="perf-table">
                         <thead>
                             <tr>
@@ -942,288 +1140,135 @@
         <!-- /Paper 1 -->
 
         <!-- Manuscripts in Preparation & Ongoing Research -->
-        <h3 class="category-header research-section-header">Manuscripts in Preparation &amp; Ongoing Research</h3>
+        <h3 class="category-header research-section-header" data-section="active-research">Manuscripts in Preparation &amp; Ongoing Research</h3>
 
-        <!-- Study 2: OSDR Muscle Signature Replication -->
-        <article class="paper-card" id="osdr-muscle-replication">
-            <div class="paper-img-wrapper">
-                <img src="asset/research/osdr_forest_plot.png"
-                     alt="Forest plot of all 16 validation tests across NASA OSDR spaceflight and hindlimb-unloading cohorts"
-                     class="paper-preview-img contain">
-                <span class="paper-journal-badge">
-                    <i class="fas fa-dna"></i> NASA OSDR &middot; Bioinformatics
-                </span>
-                <span class="paper-year-badge in-prep">Manuscript in Prep</span>
-            </div>
-
-            <div class="paper-body">
-                <h2>
-                    <a href="https://github.com/labonysur-cloud/osdr-muscle-signature-replication"
-                       target="_blank" rel="noopener noreferrer">
-                        Limited cross-mission reproducibility and muscle-dependent heterogeneity of a spaceflight-associated skeletal-muscle transcriptomic signature in mice
-                    </a>
-                </h2>
-
-                <div class="paper-meta-row">
-                    <span class="paper-meta-item"><strong>Type:</strong> Secondary Transcriptomic Analysis</span>
-                    <span class="paper-meta-item"><strong>Data Source:</strong> NASA OSDR / GeneLab (12 Studies)</span>
-                    <span class="paper-meta-item"><strong>Status:</strong> Analysis Complete &middot; Writing in Progress</span>
-                    <span class="paper-meta-item"><strong>Year:</strong> 2026</span>
+        <div class="research-list">
+            <!-- Study 2: OSDR Muscle Signature Replication -->
+            <article class="research-entry" id="osdr-muscle-replication" data-category="in-prep">
+                <div class="research-entry-media">
+                    <img src="asset/research/osdr_forest_plot.png"
+                         alt="Forest plot of 16 validation tests across NASA OSDR spaceflight and hindlimb-unloading cohorts">
                 </div>
-
-                <div class="paper-authors">
-                    <span class="author-chip me"><i class="fas fa-star"></i> Labony Sur</span>
-                    <span class="author-chip">Souvik Sen</span>
-                    <span class="author-chip">Aupurba Sarker</span>
-                </div>
-
-                <p class="paper-abstract">
-                    A fixed-signature, design-aware secondary analysis testing a 145-gene spaceflight-associated skeletal-muscle transcriptomic signature (S1, derived from Rodent Research-1 gastrocnemius and soleus) across independent NASA Open Science Data Repository (OSDR) missions, a hindlimb-unloading (HLU) analogue, and a human skeletal-muscle tissue-chip payload (OSD-684). While S1 separates flight from ground in RR-4 quadriceps (<em>n</em> = 4 vs 4, Hedges' <em>g</em> = 2.39, AUC = 1.000, exact <em>P</em> = 0.0286) and persists without core clock genes (<em>g</em> = 2.42), it does not generalize cleanly to RR-23 due to live-return reloading and dissection-day confounding, revealing context-dependent cross-mission reproducibility.
-                </p>
-
-                <div class="my-contributions">
-                    <h4>Labony Sur's Contributions (Lead Author)</h4>
-                    <div class="contributions-list">
-                        <span class="contrib-tag">Study Design</span>
-                        <span class="contrib-tag">Bioinformatics Pipeline</span>
-                        <span class="contrib-tag">Permutation &amp; Effect-Size Modeling</span>
-                        <span class="contrib-tag">Reproducibility &amp; Provenance</span>
-                        <span class="contrib-tag">Manuscript Writing</span>
+                <div class="research-entry-body">
+                    <div class="entry-top-meta">
+                        <span class="status-pill in-prep"><i class="fas fa-pen-nib"></i> Manuscript in Prep</span>
+                        <span class="entry-domain">NASA OSDR &middot; Bioinformatics &middot; 2026</span>
+                    </div>
+                    <h4>
+                        <a href="https://github.com/labonysur-cloud/osdr-muscle-signature-replication" target="_blank" rel="noopener noreferrer">
+                            Limited cross-mission reproducibility and muscle-dependent heterogeneity of a spaceflight-associated skeletal-muscle transcriptomic signature in mice
+                        </a>
+                    </h4>
+                    <div class="entry-authors">
+                        <strong>Labony Sur</strong>, Souvik Sen, Aupurba Sarker
+                    </div>
+                    <p class="entry-summary">
+                        Fixed-signature, design-aware secondary transcriptomic analysis testing a 145-gene spaceflight signature (S1) across 12 NASA OSDR studies, a hindlimb-unloading analogue, and a human tissue-chip payload (OSD-684). Separates flight from ground in RR-4 quadriceps (<em>g</em> = 2.39, AUC = 1.000, exact <em>P</em> = 0.0286), while revealing live-return and dissection-day confounding in RR-23.
+                    </p>
+                    <div class="entry-metrics">
+                        <span class="metric-pill"><strong>12</strong> OSDR Studies</span>
+                        <span class="metric-pill"><strong>145</strong> S1 Genes</span>
+                        <span class="metric-pill"><strong>g = 2.39</strong> RR-4 Effect</span>
+                        <span class="metric-pill"><strong>AUC 1.000</strong> (P = 0.0286)</span>
+                    </div>
+                    <div class="entry-footer">
+                        <div class="entry-tags">
+                            <span class="tag">Bioinformatics</span>
+                            <span class="tag">RNA-seq</span>
+                            <span class="tag">NASA OSDR</span>
+                            <span class="tag">Python</span>
+                        </div>
+                        <a href="https://github.com/labonysur-cloud/osdr-muscle-signature-replication" target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-primary">
+                            <i class="fab fa-github"></i> View Repository
+                        </a>
                     </div>
                 </div>
+            </article>
 
-                <div class="paper-stats-strip">
-                    <div class="pstat">
-                        <span class="pstat-val highlight">12</span>
-                        <span class="pstat-label">OSDR Studies</span>
+            <!-- Study 3: BGLC-KG (Undergraduate Thesis) -->
+            <article class="research-entry" id="bglc-kg-thesis" data-category="ongoing">
+                <div class="research-entry-media">
+                    <img src="asset/research/bglc_kg_composition.png"
+                         alt="BGLC-KG heterogeneous Knowledge Graph node composition across 8,175 nodes">
+                </div>
+                <div class="research-entry-body">
+                    <div class="entry-top-meta">
+                        <span class="status-pill ongoing"><i class="fas fa-graduation-cap"></i> Undergraduate Thesis (Ongoing)</span>
+                        <span class="entry-domain">NSCLC Drug Repurposing &middot; GNN &middot; 2026</span>
                     </div>
-                    <div class="pstat">
-                        <span class="pstat-val">145</span>
-                        <span class="pstat-label">S1 Signature Genes</span>
+                    <h4>
+                        <a href="https://github.com/labonysur-cloud/-Personalized-Lung-Cancer-KG-Repurposing" target="_blank" rel="noopener noreferrer">
+                            BGLC-KG: Localized Knowledge Graph &amp; Explainable GNN Platform for Personalized Lung Cancer Drug Repurposing
+                        </a>
+                    </h4>
+                    <div class="entry-authors">
+                        <strong>Labony Sur</strong> &middot; Final Year Design Project (FYDP)
                     </div>
-                    <div class="pstat">
-                        <span class="pstat-val highlight">16</span>
-                        <span class="pstat-label">Validation Tests</span>
+                    <p class="entry-summary">
+                        End-to-end NSCLC drug repurposing platform integrating AACR GENIE, Open Targets, ChEMBL, STRING PPI, Reactome, GDSC2, and PRISM into an 8,175-node, 39,535-edge Knowledge Graph. Trains BGLCRelationalGraphSAGE (Morgan + ESM-2 embeddings) to score 17,950 novel pairs across 1,689 patients with BFS path and Integrated Gradients XAI.
+                    </p>
+                    <div class="entry-metrics">
+                        <span class="metric-pill"><strong>8,175</strong> KG Nodes</span>
+                        <span class="metric-pill"><strong>39,535</strong> Edges</span>
+                        <span class="metric-pill"><strong>0.8919</strong> OOF AUROC</span>
+                        <span class="metric-pill"><strong>1,689</strong> Patients</span>
                     </div>
-                    <div class="pstat">
-                        <span class="pstat-val">g = 2.39</span>
-                        <span class="pstat-label">RR-4 Effect Size</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val highlight">1.000</span>
-                        <span class="pstat-label">RR-4 AUC (P=0.0286)</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val">40 Files</span>
-                        <span class="pstat-label">SHA-256 Verified</span>
+                    <div class="entry-footer">
+                        <div class="entry-tags">
+                            <span class="tag">Knowledge Graph</span>
+                            <span class="tag">PyTorch Geometric</span>
+                            <span class="tag">ESM-2</span>
+                            <span class="tag">XAI</span>
+                        </div>
+                        <a href="https://github.com/labonysur-cloud/-Personalized-Lung-Cancer-KG-Repurposing" target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-primary">
+                            <i class="fab fa-github"></i> View Thesis Repo
+                        </a>
                     </div>
                 </div>
+            </article>
 
-                <div class="paper-tags">
-                    <span class="tag">Bioinformatics</span>
-                    <span class="tag">Spaceflight Transcriptomics</span>
-                    <span class="tag">NASA OSDR</span>
-                    <span class="tag">RNA-seq</span>
-                    <span class="tag">Reproducibility</span>
-                    <span class="tag">Circadian Biology</span>
-                    <span class="tag">Python</span>
+            <!-- Study 4: ThermoCLIP-DNA -->
+            <article class="research-entry" id="thermoclip-dna" data-category="ongoing">
+                <div class="research-entry-media">
+                    <img src="asset/research/thermoclip_dna_architecture.png"
+                         alt="ThermoCLIP-DNA dual-chemistry cascade, uncertainty gate, and active calibration architecture">
                 </div>
-
-                <div class="paper-actions">
-                    <a href="https://github.com/labonysur-cloud/osdr-muscle-signature-replication"
-                       target="_blank" rel="noopener noreferrer"
-                       class="paper-btn paper-btn-primary">
-                        <i class="fab fa-github"></i> View Repository &amp; Results
-                    </a>
-                </div>
-            </div>
-        </article>
-
-        <!-- Study 3: BGLC-KG (Undergraduate Thesis) -->
-        <article class="paper-card" id="bglc-kg-thesis">
-            <div class="paper-img-wrapper">
-                <img src="asset/research/bglc_kg_composition.png"
-                     alt="BGLC-KG heterogeneous Knowledge Graph node composition across 8,175 nodes"
-                     class="paper-preview-img contain">
-                <span class="paper-journal-badge">
-                    <i class="fas fa-graduation-cap"></i> Undergraduate Thesis (FYDP)
-                </span>
-                <span class="paper-year-badge ongoing">Ongoing</span>
-            </div>
-
-            <div class="paper-body">
-                <h2>
-                    <a href="https://github.com/labonysur-cloud/-Personalized-Lung-Cancer-KG-Repurposing"
-                       target="_blank" rel="noopener noreferrer">
-                        BGLC-KG: Localized Knowledge Graph &amp; Explainable GNN Platform for Personalized Lung Cancer Drug Repurposing
-                    </a>
-                </h2>
-
-                <div class="paper-meta-row">
-                    <span class="paper-meta-item"><strong>Type:</strong> Undergraduate Thesis (FYDP)</span>
-                    <span class="paper-meta-item"><strong>Target:</strong> Non-Small Cell Lung Cancer (NSCLC)</span>
-                    <span class="paper-meta-item"><strong>Status:</strong> Ongoing Research</span>
-                    <span class="paper-meta-item"><strong>Year:</strong> 2026</span>
-                </div>
-
-                <div class="paper-authors">
-                    <span class="author-chip me"><i class="fas fa-star"></i> Labony Sur</span>
-                </div>
-
-                <p class="paper-abstract">
-                    An end-to-end computational drug repurposing platform for Non-Small Cell Lung Cancer (NSCLC) integrating AACR GENIE BPC NSCLC v2.0, Open Targets, ChEMBL, STRING PPI, Reactome, Sanger GDSC2, and Broad PRISM DepMap into a heterogeneous Knowledge Graph (<strong>8,175 nodes</strong> and <strong>39,535 edges</strong> across 9 node and 9 relation types). Trains <strong>BGLCRelationalGraphSAGE</strong> (1024-bit Morgan fingerprints + 480-dim ESM-2 protein embeddings) with drug-grouped 5-fold cross-validation, achieving <strong>0.8919 OOF AUROC</strong> and <strong>0.8027 AP</strong>, scoring 17,950 novel drug-target pairs across 1,689 patients with BFS multi-hop path and Integrated Gradients explainability.
-                </p>
-
-                <div class="my-contributions">
-                    <h4>Research Scope &amp; Implementation</h4>
-                    <div class="contributions-list">
-                        <span class="contrib-tag">Heterogeneous KG Construction</span>
-                        <span class="contrib-tag">Relational GraphSAGE (PyG)</span>
-                        <span class="contrib-tag">ESM-2 &amp; Morgan Features</span>
-                        <span class="contrib-tag">Patient-Aware Inference</span>
-                        <span class="contrib-tag">XAI &amp; Flask Dashboard</span>
+                <div class="research-entry-body">
+                    <div class="entry-top-meta">
+                        <span class="status-pill prototype"><i class="fas fa-microscope"></i> Computational Prototype</span>
+                        <span class="entry-domain">DNA Data Storage &middot; Molecular AI &middot; 2026</span>
+                    </div>
+                    <h4>
+                        <a href="https://github.com/labonysur-cloud/DNA-Based-Semantic-Search" target="_blank" rel="noopener noreferrer">
+                            ThermoCLIP-DNA: Active, Uncertainty-Aware, Dual-Chemistry Molecular Semantic Retrieval
+                        </a>
+                    </h4>
+                    <div class="entry-authors">
+                        <strong>Labony Sur</strong>
+                    </div>
+                    <p class="entry-summary">
+                        Neural-biophysical retrieval framework pairing a CRISPR-Cas9 off-target cleavage coarse filter with SantaLucia nearest-neighbor thermodynamic reranking. Uses Monte Carlo Dropout epistemic uncertainty with a hairpin clamp (&Delta;G &lt; &minus;18.0 kcal/mol) for physical abstention and BALD active calibration in simulation.
+                    </p>
+                    <div class="entry-metrics">
+                        <span class="metric-pill"><strong>0.832</strong> OOD AUROC</span>
+                        <span class="metric-pill"><strong>0.752</strong> Abstention AUPR</span>
+                        <span class="metric-pill"><strong>100%</strong> GC 40&ndash;60%</span>
+                        <span class="metric-pill"><strong>1.99&times;</strong> Speedup</span>
+                    </div>
+                    <div class="entry-footer">
+                        <div class="entry-tags">
+                            <span class="tag">DNA Storage</span>
+                            <span class="tag">CRISPR-Cas9</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">Thermodynamics</span>
+                        </div>
+                        <a href="https://github.com/labonysur-cloud/DNA-Based-Semantic-Search" target="_blank" rel="noopener noreferrer" class="paper-btn paper-btn-primary">
+                            <i class="fab fa-github"></i> View Repository
+                        </a>
                     </div>
                 </div>
-
-                <div class="paper-stats-strip">
-                    <div class="pstat">
-                        <span class="pstat-val highlight">8,175</span>
-                        <span class="pstat-label">KG Nodes</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val">39,535</span>
-                        <span class="pstat-label">KG Edges</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val highlight">0.8919</span>
-                        <span class="pstat-label">OOF AUROC</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val">0.8027</span>
-                        <span class="pstat-label">OOF Avg Precision</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val highlight">1,689</span>
-                        <span class="pstat-label">GENIE Patients</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val">17,950</span>
-                        <span class="pstat-label">Novel Pairs Scored</span>
-                    </div>
-                </div>
-
-                <div class="paper-tags">
-                    <span class="tag">Undergraduate Thesis</span>
-                    <span class="tag">Knowledge Graph</span>
-                    <span class="tag">Graph Neural Networks</span>
-                    <span class="tag">Drug Repurposing</span>
-                    <span class="tag">NSCLC</span>
-                    <span class="tag">PyTorch Geometric</span>
-                    <span class="tag">ESM-2</span>
-                    <span class="tag">XAI</span>
-                </div>
-
-                <div class="paper-actions">
-                    <a href="https://github.com/labonysur-cloud/-Personalized-Lung-Cancer-KG-Repurposing"
-                       target="_blank" rel="noopener noreferrer"
-                       class="paper-btn paper-btn-primary">
-                        <i class="fab fa-github"></i> View Thesis Repository
-                    </a>
-                </div>
-            </div>
-        </article>
-
-        <!-- Study 4: ThermoCLIP-DNA -->
-        <article class="paper-card" id="thermoclip-dna">
-            <div class="paper-img-wrapper">
-                <img src="asset/research/thermoclip_dna_architecture.png"
-                     alt="ThermoCLIP-DNA dual-chemistry cascade, uncertainty gate, and active calibration architecture"
-                     class="paper-preview-img contain">
-                <span class="paper-journal-badge">
-                    <i class="fas fa-microscope"></i> Molecular AI &middot; DNA Data Storage
-                </span>
-                <span class="paper-year-badge prototype">Computational Prototype</span>
-            </div>
-
-            <div class="paper-body">
-                <h2>
-                    <a href="https://github.com/labonysur-cloud/DNA-Based-Semantic-Search"
-                       target="_blank" rel="noopener noreferrer">
-                        ThermoCLIP-DNA: Active, Uncertainty-Aware, Dual-Chemistry Molecular Semantic Retrieval
-                    </a>
-                </h2>
-
-                <div class="paper-meta-row">
-                    <span class="paper-meta-item"><strong>Type:</strong> Computational Research Prototype</span>
-                    <span class="paper-meta-item"><strong>Domain:</strong> DNA Data Storage &amp; Biophysical ML</span>
-                    <span class="paper-meta-item"><strong>Status:</strong> In-Silico Surrogate Evaluation</span>
-                    <span class="paper-meta-item"><strong>Year:</strong> 2026</span>
-                </div>
-
-                <div class="paper-authors">
-                    <span class="author-chip me"><i class="fas fa-star"></i> Labony Sur</span>
-                </div>
-
-                <p class="paper-abstract">
-                    An uncertainty-aware, dual-chemistry molecular semantic search framework designed for content-based retrieval in aqueous DNA pools. Maps 384-dim sentence embeddings via Gumbel-Softmax into a dual-channel probe: Stage 1 uses CRISPR-Cas9 off-target cleavage kinetics (CFD matrix) as a fast coarse filter, and Stage 2 reranks candidates using SantaLucia nearest-neighbor thermodynamic hybridization. Under high epistemic uncertainty (Monte Carlo Dropout), a secondary beacon folds into a hairpin clamp (&Delta;G &lt; &minus;18.0 kcal/mol) for physical abstention, achieving <strong>0.832 in-domain vs OOD AUROC</strong> and <strong>100% GC-window compliance</strong> in simulation.
-                </p>
-
-                <div class="my-contributions">
-                    <h4>Key Technical Components</h4>
-                    <div class="contributions-list">
-                        <span class="contrib-tag">Dual-Chemistry Cascade (Cas9 &rarr; Hyb)</span>
-                        <span class="contrib-tag">MC Dropout &amp; Hairpin Abstention</span>
-                        <span class="contrib-tag">SantaLucia Thermodynamics</span>
-                        <span class="contrib-tag">BALD Active Calibration</span>
-                    </div>
-                </div>
-
-                <div class="paper-stats-strip">
-                    <div class="pstat">
-                        <span class="pstat-val highlight">0.832</span>
-                        <span class="pstat-label">OOD Detection AUROC</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val">0.752</span>
-                        <span class="pstat-label">Abstention AUPR</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val highlight">100.0%</span>
-                        <span class="pstat-label">GC 40&ndash;60% Window</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val">49.29%</span>
-                        <span class="pstat-label">Mean GC Content</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val highlight">1.99&times;</span>
-                        <span class="pstat-label">Cascade Speedup</span>
-                    </div>
-                    <div class="pstat">
-                        <span class="pstat-val">In-Silico</span>
-                        <span class="pstat-label">Validation Scope</span>
-                    </div>
-                </div>
-
-                <div class="paper-tags">
-                    <span class="tag">DNA Data Storage</span>
-                    <span class="tag">CRISPR-Cas9</span>
-                    <span class="tag">Thermodynamics</span>
-                    <span class="tag">PyTorch</span>
-                    <span class="tag">Uncertainty Quantification</span>
-                    <span class="tag">Active Learning</span>
-                    <span class="tag">Molecular Retrieval</span>
-                </div>
-
-                <div class="paper-actions">
-                    <a href="https://github.com/labonysur-cloud/DNA-Based-Semantic-Search"
-                       target="_blank" rel="noopener noreferrer"
-                       class="paper-btn paper-btn-primary">
-                        <i class="fab fa-github"></i> View Repository &amp; Benchmarks
-                    </a>
-                </div>
-            </div>
-        </article>
+            </article>
+        </div>
 
     </section>
 
@@ -1295,6 +1340,44 @@
     </div>
 
     <script>
+        // Benchmark table toggle
+        const benchBtn = document.getElementById('bench-toggle-btn');
+        const benchBox = document.getElementById('bench-box');
+        const benchChevron = document.getElementById('bench-chevron');
+        if (benchBtn && benchBox) {
+            benchBtn.addEventListener('click', () => {
+                const isOpen = benchBox.style.display === 'block';
+                benchBox.style.display = isOpen ? 'none' : 'block';
+                if (benchChevron) benchChevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+            });
+        }
+
+        // Research category filter
+        const filterBtns = document.querySelectorAll('.rfilter-btn');
+        const researchItems = document.querySelectorAll('[data-category]');
+        const publishedHeader = document.querySelector('[data-section="published"]');
+        const activeHeader = document.querySelector('[data-section="active-research"]');
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+
+                researchItems.forEach((item) => {
+                    const match = filter === 'all' || item.dataset.category === filter;
+                    item.classList.toggle('research-hidden', !match);
+                });
+
+                if (publishedHeader) {
+                    publishedHeader.classList.toggle('research-hidden', filter !== 'all' && filter !== 'published');
+                }
+                if (activeHeader) {
+                    activeHeader.classList.toggle('research-hidden', filter === 'published');
+                }
+            });
+        });
+
         // Citation toggle
         const citeBtn1 = document.getElementById('cite-toggle-btn');
         const citeBtn2 = document.getElementById('cite-toggle-btn-2');
