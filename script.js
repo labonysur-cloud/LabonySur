@@ -1,4 +1,4 @@
-window.addEventListener('load', () => {
+﻿window.addEventListener('load', () => {
     const loader = document.getElementById('loading-screen');
     if (loader) {
         loader.classList.add('hidden');
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // Bold
                 .replace(/\*(.*?)\*/g, '<em>$1</em>') // Italic
                 .replace(/\n/g, '<br>') // Line breaks
-                .replace(/(<br>)*\s*-\s+/g, '<br>✨ '); // Replace ugly dashes with sparkles
+                .replace(/(<br>)*\s*-\s+/g, '<br> '); // Replace ugly dashes with sparkles
                 
             msgDiv.innerHTML = formattedContent;
             

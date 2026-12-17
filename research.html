@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -64,7 +64,7 @@
         /* Research page specific styles */
 
         .paper-card {
-            background: #fff;
+            background: var(--color-surface);
             border: 1px solid var(--color-border);
             transition: var(--transition);
         }
@@ -92,7 +92,7 @@
 
         .paper-card-hero .paper-img-wrapper {
             border-right: 1px solid var(--color-border);
-            background: #fafafa;
+            background: #11161E;
         }
 
         .paper-card-hero .paper-preview-img {
@@ -132,7 +132,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            background: #fcfcfc;
+            background: #0B0F14;
         }
 
         .paper-compact-metrics {
@@ -143,7 +143,7 @@
 
         .paper-preview-img.contain {
             object-fit: contain;
-            background: #fafafa;
+            background: #11161E;
             padding: 12px;
         }
 
@@ -156,7 +156,7 @@
         }
 
         .paper-year-badge.in-prep {
-            background: #1f2937;
+            background: #1F2937;
         }
 
         .paper-year-badge.ongoing {
@@ -176,7 +176,7 @@
         }
 
         .rfilter-btn {
-            background: #fff;
+            background: var(--color-surface);
             border: 1px solid var(--color-border);
             color: var(--color-text-light);
             padding: 8px 18px;
@@ -197,7 +197,7 @@
         .rfilter-btn.active {
             background: var(--color-primary);
             border-color: var(--color-primary);
-            color: #fff;
+            color: #07090D;
         }
 
         /* Clean horizontal editorial cards for ongoing & in-prep research */
@@ -210,7 +210,7 @@
         .research-entry {
             display: grid;
             grid-template-columns: 290px 1fr;
-            background: #fff;
+            background: var(--color-surface);
             border: 1px solid var(--color-border);
             transition: var(--transition);
         }
@@ -222,7 +222,7 @@
         }
 
         .research-entry-media {
-            background: #fafafa;
+            background: #11161E;
             border-right: 1px solid var(--color-border);
             padding: 16px;
             display: flex;
@@ -266,10 +266,10 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #fff;
+            color: #FFFFFF;
         }
 
-        .status-pill.in-prep { background: #1f2937; }
+        .status-pill.in-prep { background: #1F2937; }
         .status-pill.ongoing { background: #2563eb; }
         .status-pill.prototype { background: #0f766e; }
 
@@ -319,7 +319,7 @@
         }
 
         .metric-pill {
-            background: #f8f8f8;
+            background: #121720;
             border: 1px solid var(--color-border);
             padding: 4px 10px;
             font-size: 0.78rem;
@@ -337,7 +337,7 @@
             justify-content: space-between;
             gap: 12px;
             padding-top: 8px;
-            border-top: 1px solid #f0f0f0;
+            border-top: 1px solid var(--color-border);
             margin-top: auto;
         }
 
@@ -348,7 +348,7 @@
         }
 
         .research-hidden {
-            display: none !important;
+            display: none!important;
         }
 
         .paper-card:hover .paper-preview-img {
@@ -364,7 +364,7 @@
             position: absolute;
             top: 14px;
             left: 14px;
-            background: rgba(255, 255, 255, 0.96);
+            background: rgba(13, 17, 23, 0.92);
             border: 1px solid var(--color-border);
             padding: 5px 12px;
             font-size: 0.75rem;
@@ -382,7 +382,7 @@
             top: 14px;
             right: 14px;
             background: var(--color-primary);
-            color: #fff;
+            color: #07090D;
             padding: 5px 12px;
             font-size: 0.75rem;
             font-weight: 700;
@@ -422,7 +422,7 @@
             align-items: center;
             gap: 5px;
             padding: 5px 12px;
-            background: #f5f5f5;
+            background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--color-border);
             font-size: 0.82rem;
             color: var(--color-text);
@@ -430,8 +430,8 @@
         }
 
         .author-chip.me {
-            background: rgba(20, 61, 54, 0.06);
-            border-color: rgba(20, 61, 54, 0.3);
+            background: rgba(255, 138, 31, 0.06);
+            border-color: rgba(255, 138, 31, 0.3);
             color: var(--color-primary);
             font-weight: 700;
         }
@@ -466,8 +466,8 @@
         }
 
         .my-contributions {
-            background: #f3f7f6;
-            border: 1px solid rgba(20, 61, 54, 0.15);
+            background: rgba(255, 138, 31, 0.06);
+            border: 1px solid rgba(255, 138, 31, 0.15);
             padding: 16px 20px;
             margin-bottom: 28px;
         }
@@ -488,8 +488,8 @@
         }
 
         .contrib-tag {
-            background: rgba(20, 61, 54, 0.08);
-            border: 1px solid rgba(20, 61, 54, 0.2);
+            background: rgba(255, 138, 31, 0.08);
+            border: 1px solid rgba(255, 138, 31, 0.2);
             color: var(--color-primary);
             padding: 4px 12px;
             font-size: 0.8rem;
@@ -506,14 +506,14 @@
         }
 
         .pstat {
-            background: #fafafa;
+            background: #11161E;
             padding: 14px 16px;
             text-align: center;
             transition: background 0.2s;
         }
 
         .pstat:hover {
-            background: #f3f7f6;
+            background: rgba(255, 138, 31, 0.06);
         }
 
         .pstat-val {
@@ -571,7 +571,7 @@
         .dist-bar-track {
             flex: 1;
             height: 6px;
-            background: #f0f0f0;
+            background: rgba(255, 255, 255, 0.06);
             overflow: hidden;
         }
 
@@ -624,13 +624,13 @@
 
         .paper-btn-primary {
             background: var(--color-primary);
-            color: #fff;
+            color: #07090D;
         }
 
         .paper-btn-primary:hover {
             background: var(--color-primary-dark);
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(20, 61, 54, 0.3);
+            box-shadow: 0 5px 15px rgba(255, 138, 31, 0.3);
         }
 
         .paper-btn-secondary {
@@ -639,7 +639,7 @@
         }
 
         .paper-btn-secondary:hover {
-            background: #eef4f2;
+            background: rgba(255, 138, 31, 0.12);
             transform: translateY(-2px);
         }
 
@@ -651,7 +651,7 @@
 
         .paper-btn-ghost:hover {
             background: var(--color-text);
-            color: #fff;
+            color: #07090D;
             border-color: var(--color-text);
             transform: translateY(-2px);
         }
@@ -677,8 +677,9 @@
         }
 
         .perf-table th {
-            background: var(--color-text);
-            color: #fff;
+            background: #141B24;
+            color: var(--color-accent);
+            border-bottom: 1px solid var(--color-border);
             padding: 10px 14px;
             text-align: left;
             font-family: var(--font-heading);
@@ -689,16 +690,16 @@
 
         .perf-table td {
             padding: 9px 14px;
-            border-bottom: 1px solid #f0f0f0;
+            border-bottom: 1px solid var(--color-border);
             color: var(--color-text);
         }
 
         .perf-table tr:nth-child(even) td {
-            background: #fafafa;
+            background: #11161E;
         }
 
         .perf-table tr:first-child td {
-            background: rgba(20, 61, 54, 0.04);
+            background: rgba(255, 138, 31, 0.04);
             font-weight: 700;
         }
 
@@ -711,9 +712,9 @@
         }
 
         .perf-badge.top {
-            background: rgba(20, 61, 54, 0.08);
+            background: rgba(255, 138, 31, 0.08);
             color: var(--color-primary);
-            border-color: rgba(20, 61, 54, 0.2);
+            border-color: rgba(255, 138, 31, 0.2);
         }
 
         .perf-badge.good {
@@ -723,13 +724,13 @@
         }
 
         .perf-badge.ok {
-            background: #f5f5f5;
-            color: #777;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--color-text-light);
             border-color: var(--color-border);
         }
 
         .citation-section {
-            background: #f8f8f8;
+            background: #121720;
             border-top: 1px solid var(--color-border);
             padding: 22px 35px;
         }
@@ -785,8 +786,8 @@
             top: 12px;
             right: 12px;
             background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
             padding: 5px 12px;
             font-size: 0.75rem;
             cursor: pointer;
@@ -1000,7 +1001,7 @@
 
                     <!-- Abstract -->
                     <p class="paper-abstract">
-                        Curated sentence-level corpus of <strong>4,397 unique Bangla sentences</strong> across Active (33.19%), Passive (34.82%), and Middle (31.99%) voice from public portals (2023–2025), achieving <strong>Fleiss' kappa = 0.955</strong> across 3 annotators and <strong>93.1% F1-score</strong> (AUC 0.989) with LinearSVC.
+                        Curated sentence-level corpus of <strong>4,397 unique Bangla sentences</strong> across Active (33.19%), Passive (34.82%), and Middle (31.99%) voice from public portals (2023 to 2025), achieving <strong>Fleiss' kappa = 0.955</strong> across 3 annotators and <strong>93.1% F1-score</strong> (AUC 0.989) with LinearSVC.
                     </p>
 
                     <div class="paper-compact-metrics">
@@ -1039,7 +1040,7 @@
             </div>
 
             <!-- Model Performance & Contributions (Collapsible) -->
-            <div class="citation-section" style="border-top: 1px solid var(--color-border); background: #fff;">
+            <div class="citation-section" style="border-top: 1px solid var(--color-border); background: var(--color-surface);">
                 <button class="citation-toggle-btn" id="bench-toggle-btn">
                     <i class="fas fa-chart-bar"></i> Contributions, Class Distribution &amp; Model Benchmarks (6 Models)
                     <i class="fas fa-chevron-down" id="bench-chevron" style="transition:transform 0.2s;"></i>
@@ -1165,7 +1166,7 @@
                         <a href="https://github.com/labonysur-cloud/osdr-muscle-signature-replication" target="_blank" rel="noopener noreferrer">
                             Limited cross-mission reproducibility and muscle-dependent heterogeneity of a spaceflight-associated skeletal-muscle transcriptomic signature in mice
                         </a>
-                    </h4>
+</h4>
                     <div class="entry-authors">
                         <strong>Labony Sur</strong>, Souvik Sen, Aupurba Sarker
                     </div>
@@ -1207,7 +1208,7 @@
                         <a href="https://github.com/labonysur-cloud/-Personalized-Lung-Cancer-KG-Repurposing" target="_blank" rel="noopener noreferrer">
                             BGLC-KG: Localized Knowledge Graph &amp; Explainable GNN Platform for Personalized Lung Cancer Drug Repurposing
                         </a>
-                    </h4>
+</h4>
                     <div class="entry-authors">
                         <strong>Labony Sur</strong>, Aupurba Sarker &middot; Final Year Design Project (FYDP)
                     </div>
@@ -1249,7 +1250,7 @@
                         <a href="https://github.com/labonysur-cloud/DNA-Based-Semantic-Search" target="_blank" rel="noopener noreferrer">
                             ThermoCLIP-DNA: Active, Uncertainty-Aware, Dual-Chemistry Molecular Semantic Retrieval
                         </a>
-                    </h4>
+</h4>
                     <div class="entry-authors">
                         <strong>Labony Sur</strong>
                     </div>
@@ -1259,7 +1260,7 @@
                     <div class="entry-metrics">
                         <span class="metric-pill"><strong>0.832</strong> OOD AUROC</span>
                         <span class="metric-pill"><strong>0.752</strong> Abstention AUPR</span>
-                        <span class="metric-pill"><strong>100%</strong> GC 40&ndash;60%</span>
+                        <span class="metric-pill"><strong>100%</strong> GC 40 to 60%</span>
                         <span class="metric-pill"><strong>1.99&times;</strong> Speedup</span>
                     </div>
                     <div class="entry-footer">
@@ -1369,11 +1370,11 @@
 
                 researchItems.forEach((item) => {
                     const match = filter === 'all' || item.dataset.category === filter;
-                    item.classList.toggle('research-hidden', !match);
+                    item.classList.toggle('research-hidden',!match);
                 });
 
                 if (publishedHeader) {
-                    publishedHeader.classList.toggle('research-hidden', filter !== 'all' && filter !== 'published');
+                    publishedHeader.classList.toggle('research-hidden', filter!== 'all' && filter!== 'published');
                 }
                 if (activeHeader) {
                     activeHeader.classList.toggle('research-hidden', filter === 'published');

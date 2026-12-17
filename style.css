@@ -1,15 +1,18 @@
 :root {
-    --color-primary: #143D36;
-    /* Deep Emerald-Teal */
-    --color-primary-dark: #0C2924;
-    --color-accent: #B89356;
-    /* Champagne Gold */
-    --color-bg: #FAF8F4;
-    /* Warm Architectural Ivory */
-    --color-text: #121619;
-    /* Midnight Obsidian */
-    --color-text-light: #565D64;
-    --color-border: #E5DFD3;
+    --color-primary: #FF8A1F;
+    /* Warm Amber LED */
+    --color-primary-dark: #E06A00;
+    --color-accent: #E6EDF5;
+    /* Liquid Silver Chrome */
+    --color-bg: #07090D;
+    /* Obsidian Void */
+    --color-surface: #0D1117;
+    /* Elevated Carbon */
+    --color-surface-elevated: #141B24;
+    --color-text: #EDF2F7;
+    /* Crisp Chrome White */
+    --color-text-light: #94A3B8;
+    --color-border: rgba(255, 255, 255, 0.09);
 
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Lora', serif;
@@ -27,6 +30,10 @@
 body {
     cursor: url('asset/cursor-default.png') 16 16, auto;
     background-color: var(--color-bg);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 138, 31, 0.08), transparent 65%),
+        radial-gradient(circle at 88% 85%, rgba(230, 237, 245, 0.04), transparent 45%);
+    background-attachment: fixed;
     color: var(--color-text);
     font-family: var(--font-body);
     line-height: 1.6;
@@ -66,9 +73,9 @@ a {
     justify-content: space-between;
     align-items: center;
     padding: 20px 5%;
-    background: rgba(250, 248, 244, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(7, 9, 13, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--color-border);
     z-index: 1000;
 }
@@ -140,8 +147,11 @@ a {
 
 .hero-content h1 {
     font-size: 4.5rem;
-    margin-bottom: 5px;
-    color: var(--color-primary);
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 58%, #FF9F43 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     line-height: 1.1;
 }
 
@@ -179,39 +189,47 @@ a {
     height: 520px;
     object-fit: cover;
     object-position: center 20%;
-    border: 1px solid var(--color-border);
-    box-shadow: 18px 18px 0px rgba(184, 147, 86, 0.22), 0 24px 48px rgba(18, 22, 25, 0.14);
-    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 138, 31, 0.15);
+    border-radius: 12px;
 }
 
 .btn {
     display: inline-block;
-    padding: 12px 30px;
+    padding: 12px 28px;
     border: 1px solid var(--color-primary);
+    border-radius: 6px;
     font-family: var(--font-heading);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
+    font-size: 0.85rem;
     cursor: url('asset/cursor-pointer.png') 2 2, pointer;
 }
 
 .btn-primary {
-    background-color: var(--color-primary);
-    color: white;
+    background: linear-gradient(135deg, #FF8A1F 0%, #E06A00 100%);
+    color: #07090D;
+    border-color: transparent;
 }
 
 .btn-primary:hover {
-    background-color: var(--color-primary-dark);
+    background: linear-gradient(135deg, #FF9E44 0%, #FF8A1F 100%);
+    box-shadow: 0 8px 26px rgba(255, 138, 31, 0.35);
+    transform: translateY(-2px);
 }
 
 .btn-secondary {
-    background-color: transparent;
-    color: var(--color-primary);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--color-accent);
+    border-color: rgba(230, 237, 245, 0.24);
 }
 
 .btn-secondary:hover {
-    background-color: rgba(20, 61, 54, 0.08);
-    border-color: var(--color-accent);
+    background-color: rgba(255, 138, 31, 0.1);
+    border-color: var(--color-primary);
+    color: #FFFFFF;
+    transform: translateY(-2px);
 }
 
 /* Sections Global */
@@ -256,7 +274,7 @@ a {
 .about-image img {
     width: 100%;
     border-radius: 8px;
-    box-shadow: 20px 20px 0px rgba(20, 61, 54, 0.05);
+    box-shadow: 20px 20px 0px rgba(255, 138, 31, 0.05);
     /* Subtle brand shadow */
 }
 
@@ -286,7 +304,7 @@ a {
     gap: 40px;
     margin-bottom: 50px;
     padding-bottom: 30px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--color-border);
 }
 
 .education-block:last-child {
@@ -303,7 +321,7 @@ a {
     overflow: hidden;
     border-radius: 8px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--color-border);
 }
 
 .edu-image img {
@@ -368,7 +386,7 @@ a {
 }
 
 .stat-card {
-    background: #fff;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     padding: 25px;
     position: relative;
@@ -377,7 +395,7 @@ a {
 
 .stat-card:hover {
     border-color: var(--color-primary);
-    box-shadow: 0 5px 20px rgba(20, 61, 54, 0.05);
+    box-shadow: 0 5px 20px rgba(255, 138, 31, 0.05);
 }
 
 .stat-header {
@@ -450,7 +468,7 @@ a {
 }
 
 .project-card {
-    background: #fff;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     transition: var(--transition);
 }
@@ -463,7 +481,7 @@ a {
 
 .project-visual {
     height: 250px;
-    background-color: #F0F0F0;
+    background-color: #11161E;
     overflow: hidden;
     position: relative;
     display: flex;
@@ -492,7 +510,7 @@ a {
 
 .project-image.contain {
     object-fit: contain;
-    background: #fafafa;
+    background: #11161E;
     padding: 8px;
 }
 
@@ -537,7 +555,7 @@ a {
 }
 
 .tag {
-    background-color: #f5f5f5;
+    background-color: rgba(255, 255, 255, 0.05);
     color: var(--color-text);
     padding: 6px 14px;
     border-radius: 4px;
@@ -579,7 +597,7 @@ a {
 .project-link:hover {
     background-color: var(--color-primary-dark);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(20, 61, 54, 0.3);
+    box-shadow: 0 5px 15px rgba(255, 138, 31, 0.3);
 }
 
 .project-link i {
@@ -622,13 +640,13 @@ a {
 .cert-frame {
     height: 340px;
     /* Increased height */
-    border: 10px solid #FFFFFF;
+    border: 8px solid #131922;
     outline: 1px solid var(--color-border);
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 20px;
-    background-color: #f9f9f9;
+    background-color: #11161E;
     padding: 5px;
     position: relative;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
@@ -688,7 +706,7 @@ a {
     height: 14px;
     background-color: var(--color-primary);
     border-radius: 50%;
-    border: 3px solid #fff;
+    border: 3px solid #07090D;
     /* White ring */
     box-shadow: 0 0 0 1px var(--color-border);
 }
@@ -739,7 +757,7 @@ a {
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
     transition: var(--transition);
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--color-border);
     display: block;
 }
 
@@ -852,7 +870,7 @@ a {
     width: 100%;
     padding: 15px;
     border: 1px solid var(--color-border);
-    background-color: #fcfcfc;
+    background-color: #0D1117; color: var(--color-text);
     font-family: var(--font-body);
     font-size: 1rem;
     transition: var(--transition);
@@ -862,7 +880,7 @@ a {
 .contact-form textarea:focus {
     outline: none;
     border-color: var(--color-primary);
-    background-color: #fff;
+    background-color: var(--color-surface);
 }
 
 .contact-form button {
@@ -892,14 +910,14 @@ a {
 }
 
 .resume-card {
-    background: linear-gradient(135deg, #fff 0%, #fafafa 100%);
+    background: linear-gradient(135deg, #0D1117 0%, #131922 100%);
     border: 2px solid var(--color-primary);
     padding: 40px;
     display: flex;
     align-items: center;
     gap: 30px;
     border-radius: 8px;
-    box-shadow: 0 10px 40px rgba(20, 61, 54, 0.1);
+    box-shadow: 0 10px 40px rgba(255, 138, 31, 0.1);
     transition: var(--transition);
     position: relative;
     overflow: hidden;
@@ -917,7 +935,7 @@ a {
 
 .resume-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 50px rgba(20, 61, 54, 0.15);
+    box-shadow: 0 15px 50px rgba(255, 138, 31, 0.15);
 }
 
 .resume-icon {
@@ -975,7 +993,7 @@ a {
 .resume-mini-card {
     margin-top: 40px;
     padding: 30px;
-    background: linear-gradient(135deg, #f3f7f6 0%, #fff 100%);
+    background: linear-gradient(135deg, #0D1117 0%, #141B24 100%);
     border: 2px solid var(--color-primary);
     border-radius: 8px;
     text-align: center;
@@ -984,7 +1002,7 @@ a {
 
 .resume-mini-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(20, 61, 54, 0.15);
+    box-shadow: 0 10px 30px rgba(255, 138, 31, 0.15);
 }
 
 .resume-mini-header {
@@ -1061,9 +1079,9 @@ a {
 
 /* Professional Footer */
 .main-footer {
-    background-color: var(--color-primary);
-    /* Red Background */
-    color: #fff;
+    background-color: #05070A;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text);
     padding: 80px 0 30px;
     margin-top: 80px;
     font-size: 0.95rem;
@@ -1136,7 +1154,7 @@ a {
 .footer-socials a {
     width: 40px;
     height: 40px;
-    background: #fff;
+    background: var(--color-surface);
     /* White circle */
     display: flex;
     align-items: center;
@@ -1269,11 +1287,11 @@ a {
     position: fixed;
     bottom: 30px;
     right: 30px;
-    width: 350px;
-    height: 450px;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    width: 360px;
+    height: 460px;
+    background: var(--color-surface);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 138, 31, 0.18);
     display: flex;
     flex-direction: column;
     z-index: 9999;
@@ -1290,8 +1308,9 @@ a {
 }
 
 .chat-header {
-    background: var(--color-primary);
-    color: white;
+    background: #131922;
+    color: var(--color-accent);
+    border-bottom: 1px solid var(--color-border);
     padding: 15px 20px;
     display: flex;
     justify-content: space-between;
@@ -1300,17 +1319,23 @@ a {
 
 .chat-header h3 {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-family: var(--font-heading);
+    color: var(--color-accent);
 }
 
 .close-btn {
     background: none;
     border: none;
-    color: white;
+    color: var(--color-text-light);
     font-size: 1.5rem;
     cursor: pointer;
     line-height: 1;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: var(--color-primary);
 }
 
 .chat-messages {
@@ -1320,35 +1345,37 @@ a {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    background: #fafafa;
+    background: #090C11;
 }
 
 .message {
-    max-width: 80%;
+    max-width: 82%;
     padding: 10px 15px;
-    border-radius: 18px;
-    font-size: 0.95rem;
-    line-height: 1.4;
+    border-radius: 16px;
+    font-size: 0.93rem;
+    line-height: 1.45;
     word-wrap: break-word;
 }
 
 .ai-message {
-    background: #f0f0f0;
+    background: #161D27;
     color: var(--color-text);
+    border: 1px solid var(--color-border);
     align-self: flex-start;
-    border-bottom-left-radius: 5px;
+    border-bottom-left-radius: 4px;
 }
 
 .user-message {
-    background: var(--color-primary);
-    color: white;
+    background: linear-gradient(135deg, #FF8A1F 0%, #E06A00 100%);
+    color: #07090D;
+    font-weight: 600;
     align-self: flex-end;
-    border-bottom-right-radius: 5px;
+    border-bottom-right-radius: 4px;
 }
 
 .chat-input-area {
-    padding: 15px;
-    background: white;
+    padding: 14px;
+    background: #0D1117;
     border-top: 1px solid var(--color-border);
     display: flex;
     gap: 10px;
@@ -1358,6 +1385,8 @@ a {
     flex: 1;
     padding: 10px 15px;
     border: 1px solid var(--color-border);
+    background: #141B24;
+    color: var(--color-text);
     border-radius: 20px;
     outline: none;
     font-family: var(--font-body);
@@ -1368,8 +1397,8 @@ a {
 }
 
 .send-btn {
-    background: var(--color-primary);
-    color: white;
+    background: linear-gradient(135deg, #FF8A1F 0%, #E06A00 100%);
+    color: #07090D;
     border: none;
     width: 40px;
     height: 40px;
@@ -1378,21 +1407,23 @@ a {
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: background 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .send-btn:hover {
-    background: var(--color-primary-dark);
+    transform: scale(1.06);
+    box-shadow: 0 4px 16px rgba(255, 138, 31, 0.35);
 }
 
 .typing-indicator {
     display: flex;
     gap: 5px;
     padding: 10px 15px;
-    background: #f0f0f0;
-    border-radius: 18px;
+    background: #161D27;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
     align-self: flex-start;
-    border-bottom-left-radius: 5px;
+    border-bottom-left-radius: 4px;
     width: fit-content;
 }
 
