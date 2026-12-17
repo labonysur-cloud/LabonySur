@@ -6,25 +6,13 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
     if (!loaderEl || loaderEl.dataset.liquidInit === 'true') return;
     loaderEl.dataset.liquidInit = 'true';
 
-    // Build clean DOM structure inside #loading-screen
+    // Pure dark canvas, no logo or text overlay
     loaderEl.innerHTML = '';
 
     const canvas = document.createElement('canvas');
     canvas.className = 'liquid-loader-canvas';
     loaderEl.appendChild(canvas);
 
-    const overlay = document.createElement('div');
-    overlay.className = 'liquid-loader-overlay';
-    overlay.innerHTML = `
-        <div class="liquid-loader-emblem">
-            <img src="asset/Chrome Labony Sur Star Logo.png" alt="Labony Sur Emblem">
-        </div>
-        <div class="liquid-loader-title">Labony Sur</div>
-        <div class="liquid-loader-sub">Initializing Portfolio</div>
-    `;
-    loaderEl.appendChild(overlay);
-
-    // Three.js WebGL Setup
     const renderer = new THREE.WebGLRenderer({
         canvas,
         alpha: true,
@@ -34,55 +22,63 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.3;
+    renderer.toneMappingExposure = 1.35;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 2.4, 5.2);
+    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0.45, 7.2);
     camera.lookAt(0, 0, 0);
 
-    // Studio Chrome Environment for liquid mercury/silver reflections
+    // Studio Chrome Environment for crisp liquid silver highlights
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envTexture = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTexture;
 
-    const ambient = new THREE.AmbientLight(0xdbe7f5, 0.45);
-    scene.add(ambient);
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
-    keyLight.position.set(-3, 5, 4);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.6);
+    keyLight.position.set(-3, 4, 5);
     scene.add(keyLight);
 
-    const coolRim = new THREE.DirectionalLight(0x9ecbff, 2.0);
-    coolRim.position.set(4, 2.5, -3);
+    const coolRim = new THREE.DirectionalLight(0xa8d0ff, 2.2);
+    coolRim.position.set(4, 2, -2);
     scene.add(coolRim);
 
-    const warmAccent = new THREE.DirectionalLight(0xff9f43, 1.1);
-    warmAccent.position.set(-4, -1, 2);
-    scene.add(warmAccent);
+    const warmRim = new THREE.DirectionalLight(0xffcf87, 1.2);
+    warmRim.position.set(-2, -3, 3);
+    scene.add(warmRim);
 
-    // High-density fluid plane for silky 3D silver water flow
-    const segs = 110;
-    const planeGeo = new THREE.PlaneGeometry(16, 12, segs, segs);
-    planeGeo.rotateX(-Math.PI / 2);
-
-    const posAttr = planeGeo.attributes.position;
-    const basePositions = new Float32Array(posAttr.array.length);
-    basePositions.set(posAttr.array);
-
-    const silverLiquidMat = new THREE.MeshPhysicalMaterial({
-        color: 0xe6edf5,
+    const silverMat = new THREE.MeshPhysicalMaterial({
+        color: 0xeaf0f6,
         metalness: 1.0,
-        roughness: 0.045,
+        roughness: 0.04,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.03,
-        envMapIntensity: 1.9,
-        side: THREE.DoubleSide
+        clearcoatRoughness: 0.02,
+        envMapIntensity: 2.0
     });
 
-    const liquidMesh = new THREE.Mesh(planeGeo, silverLiquidMat);
-    liquidMesh.position.y = -0.35;
-    scene.add(liquidMesh);
+    // 5 thin, delicate flowing 3D liquid silver wave streams across the center
+    const ribbonConfigs = [
+        { amp: 0.24, freq: 1.15, speed: 2.1, phase: 0.0, yOff: 0.06, zOff: 0.15, radius: 0.028 },
+        { amp: 0.19, freq: 1.45, speed: 1.75, phase: 1.2, yOff: -0.02, zOff: 0.0, radius: 0.022 },
+        { amp: 0.28, freq: 0.95, speed: 2.4, phase: 2.3, yOff: 0.01, zOff: -0.15, radius: 0.019 },
+        { amp: 0.15, freq: 1.75, speed: 1.5, phase: 3.5, yOff: -0.08, zOff: 0.25, radius: 0.015 },
+        { amp: 0.21, freq: 1.3, speed: 1.95, phase: 4.7, yOff: 0.09, zOff: -0.25, radius: 0.014 }
+    ];
+
+    const POINTS = 96;
+    const SPAN = 9.2;
+    const ribbons = ribbonConfigs.map((cfg) => {
+        const pts = [];
+        for (let i = 0; i <= POINTS; i++) {
+            const u = i / POINTS;
+            const x = (u - 0.5) * SPAN;
+            pts.push(new THREE.Vector3(x, cfg.yOff, cfg.zOff));
+        }
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const geo = new THREE.TubeGeometry(curve, POINTS, cfg.radius, 12, false);
+        const mesh = new THREE.Mesh(geo, silverMat);
+        scene.add(mesh);
+        return { cfg, pts, curve, mesh };
+    });
 
     function onResize() {
         if (!loaderEl || loaderEl.classList.contains('hidden')) return;
@@ -94,48 +90,46 @@ import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/envir
     }
     window.addEventListener('resize', onResize, { passive: true });
 
-    let rafId = null;
     let disposed = false;
 
     function animate(now) {
         if (disposed || loaderEl.classList.contains('hidden')) {
             disposed = true;
             window.removeEventListener('resize', onResize);
-            planeGeo.dispose();
-            silverLiquidMat.dispose();
+            ribbons.forEach((r) => r.mesh.geometry.dispose());
+            silverMat.dispose();
             envTexture.dispose();
             pmremGenerator.dispose();
             renderer.dispose();
             return;
         }
 
-        rafId = requestAnimationFrame(animate);
+        requestAnimationFrame(animate);
         const t = now * 0.0014;
 
-        // Multi-directional flowing silver water waves
-        const arr = posAttr.array;
-        for (let i = 0; i < arr.length; i += 3) {
-            const x = basePositions[i];
-            const z = basePositions[i + 2];
-            const dist = Math.sqrt(x * x + z * z);
-
-            const wave1 = Math.sin(x * 0.85 + t * 1.8) * 0.24;
-            const wave2 = Math.cos(z * 1.05 - t * 1.45) * 0.21;
-            const ripple = Math.sin(dist * 1.6 - t * 2.6) * 0.16;
-            const cross = Math.sin((x + z) * 0.65 + t * 1.2) * 0.12;
-
-            arr[i + 1] = wave1 + wave2 + ripple + cross;
-        }
-        posAttr.needsUpdate = true;
-        planeGeo.computeVertexNormals();
-
-        // Subtle camera drift for artistic depth
-        camera.position.x = Math.sin(t * 0.45) * 0.35;
-        camera.position.y = 2.35 + Math.cos(t * 0.6) * 0.12;
-        camera.lookAt(0, -0.15, 0);
+        ribbons.forEach(({ cfg, pts, mesh }) => {
+            for (let i = 0; i <= POINTS; i++) {
+                const u = i / POINTS;
+                const x = (u - 0.5) * SPAN;
+                // Taper amplitude gently at left/right edges for graceful silhouette
+                const envelope = Math.sin(u * Math.PI);
+                const y =
+                    cfg.yOff +
+                    envelope *
+                        (Math.sin(x * cfg.freq - t * cfg.speed + cfg.phase) * cfg.amp +
+                            Math.cos(x * cfg.freq * 1.6 + t * (cfg.speed * 0.7)) * (cfg.amp * 0.35));
+                const z =
+                    cfg.zOff +
+                    envelope * Math.sin(x * cfg.freq * 0.9 - t * (cfg.speed * 0.8) + cfg.phase) * 0.22;
+                pts[i].set(x, y, z);
+            }
+            const nextGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), POINTS, cfg.radius, 12, false);
+            mesh.geometry.dispose();
+            mesh.geometry = nextGeo;
+        });
 
         renderer.render(scene, camera);
     }
 
-    rafId = requestAnimationFrame(animate);
+    requestAnimationFrame(animate);
 })();
