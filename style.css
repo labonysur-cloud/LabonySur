@@ -1234,11 +1234,24 @@ a {
 /* AI Pet Assistant */
 .ai-pet-container {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: 18px;
+    right: 18px;
+    width: 148px;
+    height: 148px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: url('asset/cursor-pointer.png') 2 2, pointer;
     z-index: 9998;
     transition: transform 0.3s ease, opacity 0.3s ease;
+    filter: drop-shadow(0 12px 24px rgba(18, 22, 25, 0.22));
+}
+
+.lolo-3d-canvas {
+    width: 148px;
+    height: 148px;
+    display: block;
+    pointer-events: none;
 }
 
 .ai-pet-container:hover {

@@ -69,6 +69,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let messagesContext = [];
 
     if (petContainer && chatWindow) {
+        // Mount 3D Chrome Star Lolo
+        if (!document.querySelector('script[data-lolo3d]')) {
+            const loloScript = document.createElement('script');
+            loloScript.type = 'module';
+            loloScript.src = 'lolo3d.js';
+            loloScript.setAttribute('data-lolo3d', 'true');
+            document.body.appendChild(loloScript);
+        }
+
         // Toggle chat window
         petContainer.addEventListener('click', () => {
             petContainer.classList.add('hidden');
