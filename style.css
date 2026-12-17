@@ -484,6 +484,12 @@ a {
     transition: transform 0.3s ease;
 }
 
+.project-image.contain {
+    object-fit: contain;
+    background: #fafafa;
+    padding: 8px;
+}
+
 .project-card:hover .project-image {
     transform: scale(1.05);
 }
