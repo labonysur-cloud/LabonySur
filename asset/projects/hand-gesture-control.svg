@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <rect width="600" height="360" fill="#141820"/>
+  <rect x="20" y="20" width="560" height="320" rx="12" fill="none" stroke="#d71414" stroke-opacity="0.35" stroke-width="1.5"/>
+  <g transform="translate(300, 148)" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-24 10 V-30 a7 7 0 0 1 14 0 v24"/>
+    <path d="M-10 -6 V-40 a7 7 0 0 1 14 0 v34"/>
+    <path d="M4 -6 V-34 a7 7 0 0 1 14 0 v32"/>
+    <path d="M18 -2 V-20 a7 7 0 0 1 14 0 v36 c0 24 -16 40 -36 40 h-10 c-16 0 -26 -10 -34 -24 l-12 -20 a7 7 0 0 1 12 -8 l14 14"/>
+  </g>
+  <circle cx="242" cy="112" r="5" fill="#d71414"/>
+  <circle cx="300" cy="94" r="5" fill="#d71414"/>
+  <circle cx="358" cy="108" r="5" fill="#d71414"/>
+  <text x="300" y="258" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="22" font-weight="bold">Hand Gesture Control v2.0</text>
+  <text x="300" y="288" text-anchor="middle" fill="#a0aec0" font-family="Arial, sans-serif" font-size="13" letter-spacing="1.5">MEDIAPIPE · OPENCV · WINDOWS 10/11</text>
+</svg>
