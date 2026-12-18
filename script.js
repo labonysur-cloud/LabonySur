@@ -81,30 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // LeetCode Stats Fetcher
-    // Using a public proxy since direct LeetCode API has CORS
-    const leetCodeUsername = 'labony_sur';
-    const totalSolvedEl = document.getElementById('lc-total');
-    const rankingEl = document.getElementById('lc-ranking');
-
-    if (totalSolvedEl) {
-        fetch(`https://leetcode-stats-api.herokuapp.com/${leetCodeUsername}`)
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    totalSolvedEl.innerText = data.totalSolved;
-                    rankingEl.innerText = data.ranking || 'N/A';
-                } else {
-                    totalSolvedEl.innerText = 'Profile Found';
-                    rankingEl.innerText = '-';
-                }
-            })
-            .catch(error => {
-                console.error('Error fetching LeetCode stats:', error);
-                totalSolvedEl.innerText = 'Check Profile';
-            });
-    }
-
     // Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -152,19 +128,32 @@ document.addEventListener('DOMContentLoaded', () => {
             if (window.setLoloMood) window.setLoloMood('happy', 1800);
         });
 
+        const escapeHtml = (str) =>
+            String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+
         const appendMessage = (content, role) => {
             const msgDiv = document.createElement('div');
             msgDiv.classList.add('message', role === 'user' ? 'user-message' : 'ai-message');
-            
-            // Format text: Parse basic markdown into HTML
-            let formattedContent = content
-                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // Bold
-                .replace(/\*(.*?)\*/g, '<em>$1</em>') // Italic
-                .replace(/\n/g, '<br>') // Line breaks
-                .replace(/(<br>)*\s*-\s+/g, '<br> '); // Replace ugly dashes with sparkles
-                
-            msgDiv.innerHTML = formattedContent;
-            
+
+            if (role === 'user') {
+                msgDiv.textContent = content;
+            } else {
+                // Escape HTML first to prevent XSS, then apply safe basic markdown
+                const safeText = escapeHtml(content);
+                const formattedContent = safeText
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                    .replace(/\n/g, '<br>')
+                    .replace(/(<br>)*\s*-\s+/g, '<br> ');
+
+                msgDiv.innerHTML = formattedContent;
+            }
+
             chatMessages.appendChild(msgDiv);
             chatMessages.scrollTop = chatMessages.scrollHeight;
         };

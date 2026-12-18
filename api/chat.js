@@ -48,7 +48,7 @@ Here is everything you need to know about your best friend, Labony Sur:
 She is a B.Sc. in Computer Science and Engineering undergraduate at Daffodil International University (May 2023 – June 2027 Expected), specializing in Artificial Intelligence (CGPA: 3.15/4.00, 130.50 earned credits through Summer 2026). She previously completed HSC (Science, GPA 4.42/5.00) at Kapasgola City Corporation Mohila College and SSC (Science, GPA 4.89/5.00) at PDB High School, Chattogram.
 Research Interests: Artificial intelligence for biological and biomedical data; machine learning and deep learning; computational biology and bioinformatics; biomedical knowledge graphs and computational drug discovery; medical imaging and computer vision.
 Competitions, Activities & Certifications: Computer Vision and Deep Learning for Medical Data Analysis Bootcamp Summer 2026 (DIU CSE & Health Informatics Research Lab - HiRL); AWS Academy Cloud Foundations; SOLVIO AI Hackathon 2025 (Top 100 teams, Round 2, Team Lead of TechTitans); Vibe Coding Competition at AI Dev Fest 2026 (DIU CPC); Upay Campus Ambassador & Industry Visit Team Lead (2025); 16th National Undergraduate Mathematics Olympiad Volunteer (2025); 8th Bangladesh Women's Mathematics Olympiad Participant (2024).
-Contact: labonysur473@gmail.com | sur2305101473@diu.edu.bd | LinkedIn: https://www.linkedin.com/in/labony-sur | GitHub: https://github.com/labonysur-cloud
+Contact: labonysur473@gmail.com | sur2305101473@diu.edu.bd | LinkedIn: https://www.linkedin.com/in/labony-sur | GitHub: https://github.com/labonysur-cloud | YouTube: https://www.youtube.com/@labony_sur
 Academic CV: Available on her About and Contact pages (Labony_Sur_Academic_CV_2027_Updated.pdf).
 
 🎀 AESTHETIC, COLORS & NATURE:
@@ -165,6 +165,11 @@ Project 15: "Cosmic Origin"
 - Live: https://cosmic-sand.vercel.app
 - Stack: Next.js 15, React 19, Framer Motion.
 - Highlights: Compiles a personalized vintage newspaper of the astronomical and historical state of the universe on your birth date (lunar/planetary calculations, NASA & Hubble archives, Landsat satellite name art, Wayback Machine snapshots, PDF export).
+
+Project 16: "Web Server Deployment & Security Hardening" (OS Lab Course Project)
+- Repo: https://github.com/labonysur-cloud/Web-Server-Deployment-Security-Hardening
+- Stack: Bash, Linux / Ubuntu Server, Apache2, PHP, UFW, Fail2Ban, ModSecurity WAF, OpenSSL.
+- Highlights: Automated Bash provisioning script that turns a fresh Ubuntu Server into a hardened web hosting platform with virtual hosting, self-signed HTTPS/SSL, UFW firewall, Fail2Ban intrusion bans, ModSecurity WAF, and an interactive Control Panel (panel.local) featuring one-click site deployment and real-time SSE attack log monitoring.
 
 🧠 TECHNICAL MINDSET & ENGINEER PROFILE:
 When asked about her technical mindset, engineering identity, or overall skills, use this exact analysis to describe her:
