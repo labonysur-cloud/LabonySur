@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Navbar scroll effect
+    // Navbar scroll effect & mobile hamburger menu
     const navbar = document.querySelector('.navbar');
     if (navbar) {
         window.addEventListener('scroll', () => {
@@ -38,6 +38,47 @@ document.addEventListener('DOMContentLoaded', () => {
                 navbar.classList.remove('scrolled');
             }
         });
+
+        const navLinks = navbar.querySelector('.nav-links');
+        if (navLinks && !navbar.querySelector('.nav-toggle')) {
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'nav-toggle';
+            toggleBtn.setAttribute('aria-label', 'Toggle navigation menu');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleBtn.innerHTML =
+                '<span class="nav-toggle-bar"></span>' +
+                '<span class="nav-toggle-bar"></span>' +
+                '<span class="nav-toggle-bar"></span>';
+            navbar.insertBefore(toggleBtn, navLinks);
+
+            const closeMenu = () => {
+                navbar.classList.remove('menu-open');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+            };
+
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = navbar.classList.toggle('menu-open');
+                toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            navLinks.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (navbar.classList.contains('menu-open') && !navbar.contains(e.target)) {
+                    closeMenu();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeMenu();
+                }
+            });
+        }
     }
 
     // LeetCode Stats Fetcher
