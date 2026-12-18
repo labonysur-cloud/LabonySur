@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Contact Form Submission (via Vercel Serverless Function -> Web3Forms)
+    // Contact Form Submission (Direct Web3Forms client-side fetch)
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         const submitBtn = contactForm.querySelector('button[type="submit"]');
@@ -206,12 +206,16 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
 
             const formData = new FormData(contactForm);
-            const payload = {
-                name: (formData.get('name') || '').toString().trim(),
-                email: (formData.get('email') || '').toString().trim(),
-                subject: (formData.get('subject') || '').toString().trim(),
-                message: (formData.get('message') || '').toString().trim()
-            };
+            formData.append('access_key', '9089998d-a7c7-487d-b7be-be3e624227c4');
+
+            const senderEmail = (formData.get('email') || '').toString().trim();
+            const senderName = (formData.get('name') || '').toString().trim();
+            if (senderEmail) {
+                formData.append('replyto', senderEmail);
+            }
+            if (senderName) {
+                formData.append('from_name', senderName);
+            }
 
             const originalText = submitBtn.textContent;
             submitBtn.textContent = 'Sending...';
@@ -223,10 +227,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             try {
-                const response = await fetch('/api/contact', {
+                const response = await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: formData
                 });
 
                 const data = await response.json().catch(() => ({}));
@@ -247,12 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (error) {
                 console.error('Contact form submission error:', error);
                 if (formStatus) {
-                    formStatus.textContent =
-                        window.location.protocol === 'file:' ||
-                        window.location.hostname === '127.0.0.1' ||
-                        window.location.hostname === 'localhost'
-                            ? 'Local preview cannot reach /api/contact. Please test on Vercel or run "vercel dev".'
-                            : 'Something went wrong. Please try again.';
+                    formStatus.textContent = 'Something went wrong. Please try again.';
                     formStatus.classList.add('error');
                 }
             } finally {
