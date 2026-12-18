@@ -205,7 +205,10 @@ Research 4: "ThermoCLIP-DNA: DNA-Based Semantic Search" (Ongoing Exploratory Pro
 
 Remember: Be PROUD when talking about this paper. It's a real Elsevier journal publication! Labony contributed to data curation, annotation, validation, and review/editing.
 
-Remember: Be conversational, specific, short, and proudly share her project details when asked!`
+FORMATTING RULES FOR CHAT:
+- NEVER use Markdown tables (| ... |). They break in the narrow chat box.
+- When listing multiple projects, use a clean numbered list (1. **Project Name** — short 1-line summary + key tech).
+- Keep responses well-structured, easy to read, and complete (never leave a list unfinished).`
         };
 
         // Supported Groq models: Primary is openai/gpt-oss-120b with fallback to openai/gpt-oss-20b
@@ -217,6 +220,8 @@ Remember: Be conversational, specific, short, and proudly share her project deta
         let data = null;
 
         for (const modelId of modelsToTry) {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
             try {
                 const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
                     method: 'POST',
@@ -224,13 +229,15 @@ Remember: Be conversational, specific, short, and proudly share her project deta
                         'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
                         'Content-Type': 'application/json'
                     },
+                    signal: controller.signal,
                     body: JSON.stringify({
                         model: modelId,
                         messages: [systemMessage, ...messages],
-                        max_tokens: 500,
+                        max_tokens: 1500,
                         temperature: 0.7
                     })
                 });
+                clearTimeout(timeoutId);
 
                 if (response.ok) {
                     data = await response.json();
@@ -240,6 +247,7 @@ Remember: Be conversational, specific, short, and proudly share her project deta
                     console.warn(`Groq model ${modelId} failed (${response.status}):`, lastErrorText);
                 }
             } catch (err) {
+                clearTimeout(timeoutId);
                 console.warn(`Groq fetch error with model ${modelId}:`, err);
             }
         }

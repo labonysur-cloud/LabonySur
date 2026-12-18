@@ -2054,3 +2054,17 @@ a {
     background: rgba(248, 113, 113, 0.1);
     border: 1px solid rgba(248, 113, 113, 0.35);
 }
+
+.ai-message code {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    color: var(--color-primary);
+}
+
+.ai-message a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    word-break: break-word;
+}
