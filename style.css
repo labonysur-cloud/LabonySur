@@ -1160,6 +1160,9 @@ a {
 
 .footer-links {
     list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+    column-gap: 20px;
 }
 
 .footer-links li {
@@ -1932,3 +1935,27 @@ a {
 }
 
 /* Mobile chat rule handled in global responsive section above */
+
+/* Contact Form Status Feedback */
+.form-status {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    min-height: 1.2em;
+}
+
+.form-status.success {
+    color: #4ade80;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.form-status.error {
+    color: #f87171;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+}

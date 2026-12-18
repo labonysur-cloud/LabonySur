@@ -195,4 +195,70 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'Enter') sendMessage();
         });
     }
+
+    // Contact Form Submission (via Vercel Serverless Function -> Web3Forms)
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const formStatus = document.getElementById('form-status');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(contactForm);
+            const payload = {
+                name: (formData.get('name') || '').toString().trim(),
+                email: (formData.get('email') || '').toString().trim(),
+                subject: (formData.get('subject') || '').toString().trim(),
+                message: (formData.get('message') || '').toString().trim()
+            };
+
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+
+            if (formStatus) {
+                formStatus.textContent = '';
+                formStatus.className = 'form-status';
+            }
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (response.ok && data.success) {
+                    if (formStatus) {
+                        formStatus.textContent = 'Success! Your message has been sent.';
+                        formStatus.classList.add('success');
+                    }
+                    contactForm.reset();
+                } else {
+                    const errMsg = data.message || 'Failed to send message. Please try again.';
+                    if (formStatus) {
+                        formStatus.textContent = `Error: ${errMsg}`;
+                        formStatus.classList.add('error');
+                    }
+                }
+            } catch (error) {
+                console.error('Contact form submission error:', error);
+                if (formStatus) {
+                    formStatus.textContent =
+                        window.location.protocol === 'file:' ||
+                        window.location.hostname === '127.0.0.1' ||
+                        window.location.hostname === 'localhost'
+                            ? 'Local preview cannot reach /api/contact. Please test on Vercel or run "vercel dev".'
+                            : 'Something went wrong. Please try again.';
+                    formStatus.classList.add('error');
+                }
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    }
 });
