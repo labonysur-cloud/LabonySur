@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07090d"/>
+      <stop offset="50%" stop-color="#0f1520"/>
+      <stop offset="100%" stop-color="#131a26"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9b3d"/>
+      <stop offset="100%" stop-color="#ff6b00"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bgGrad)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+
+  <!-- Subtle Glow -->
+  <circle cx="400" cy="215" r="170" fill="rgba(255,138,31,0.08)"/>
+
+  <!-- Terminal Window (Left) -->
+  <rect x="65" y="75" width="330" height="250" rx="14" fill="#0b1018" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+  <rect x="65" y="75" width="330" height="34" rx="14" fill="#131b27"/>
+  <rect x="65" y="95" width="330" height="14" fill="#131b27"/>
+  <circle cx="88" cy="92" r="5" fill="#f87171"/>
+  <circle cx="106" cy="92" r="5" fill="#fbbf24"/>
+  <circle cx="124" cy="92" r="5" fill="#4ade80"/>
+  <text x="150" y="96" fill="#9ca3af" font-family="monospace" font-size="12">oslab_project.sh</text>
+
+  <text x="85" y="138" fill="#ff8a1f" font-family="monospace" font-size="13">$ sudo bash oslab_project.sh</text>
+  <text x="85" y="166" fill="#4ade80" font-family="monospace" font-size="12">[OK] Apache2 + PHP Virtual Hosts</text>
+  <text x="85" y="192" fill="#4ade80" font-family="monospace" font-size="12">[OK] HTTPS / Self-Signed SSL</text>
+  <text x="85" y="218" fill="#4ade80" font-family="monospace" font-size="12">[OK] UFW Firewall Enabled</text>
+  <text x="85" y="244" fill="#4ade80" font-family="monospace" font-size="12">[OK] Fail2Ban Intrusion Guard</text>
+  <text x="85" y="270" fill="#4ade80" font-family="monospace" font-size="12">[OK] ModSecurity WAF Active</text>
+  <text x="85" y="298" fill="#93c5fd" font-family="monospace" font-size="12">Live Panel -> https://panel.local</text>
+
+  <!-- Security Shield & Control Panel Card (Right) -->
+  <rect x="425" y="75" width="310" height="250" rx="14" fill="#0b1018" stroke="rgba(255,138,31,0.35)" stroke-width="1.5"/>
+  <!-- Shield Icon -->
+  <path d="M580 105 L635 126 V176 C635 215 611 247 580 262 C549 247 525 215 525 176 V126 Z"
+        fill="rgba(255,138,31,0.12)" stroke="url(#amberGrad)" stroke-width="3"/>
+  <!-- Lock inside Shield -->
+  <rect x="564" y="172" width="32" height="26" rx="5" fill="url(#amberGrad)"/>
+  <path d="M570 172 V161 A10 10 0 0 1 590 161 V172" fill="none" stroke="#ff9b3d" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Status Badges -->
+  <rect x="455" y="280" width="76" height="26" rx="6" fill="rgba(74,222,128,0.12)" stroke="rgba(74,222,128,0.4)"/>
+  <text x="493" y="297" text-anchor="middle" fill="#4ade80" font-family="sans-serif" font-size="11" font-weight="600">HTTPS</text>
+
+  <rect x="542" y="280" width="76" height="26" rx="6" fill="rgba(255,138,31,0.12)" stroke="rgba(255,138,31,0.4)"/>
+  <text x="580" y="297" text-anchor="middle" fill="#ff9b3d" font-family="sans-serif" font-size="11" font-weight="600">WAF</text>
+
+  <rect x="629" y="280" width="76" height="26" rx="6" fill="rgba(96,165,250,0.12)" stroke="rgba(96,165,250,0.4)"/>
+  <text x="667" y="297" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="11" font-weight="600">SSE LIVE</text>
+
+  <!-- Bottom Caption -->
+  <text x="400" y="378" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="22" font-weight="700">
+    Web Server Deployment &amp; Security Hardening
+  </text>
+  <text x="400" y="405" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="13">
+    Ubuntu Server  •  Apache2  •  SSL/HTTPS  •  UFW  •  Fail2Ban  •  ModSecurity
+  </text>
+</svg>
