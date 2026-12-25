@@ -53,7 +53,7 @@
 - **My Store E-Commerce Platform** ([Repo](https://github.com/labonysur-cloud/mystore)): Normalized 20+ table MySQL and PHP (PDO) application with bcrypt auth, OTP verification, and admin management.
 
 ### Engineering & AI Applications
-- **Histopathological Image Classification** ([Repo](https://github.com/labonysur-cloud/Histopathological-Image-Classification)): Lung and colon cancer classification on LC25000 (25,000 images) using CLAHE, Gaussian Blur, Otsu thresholding, and EfficientNetB0 (97.84% validation accuracy).
+- **Histopathological Image Classification** ([Live](https://histopathological-image-classification.labonysur473.workers.dev/) | [Repo](https://github.com/labonysur-cloud/Histopathological-Image-Classification)): LC25000 (25,000 tiles, 5 classes) with a leakage-controlled source-tile group split, 5 CNN backbones, CLAHE-Otsu ablation, exact analytical Grad-CAM, and zero-server in-browser ONNX Runtime Web inference (FP16 ResNet50: 97.65% test acc; 5-model RGB ensemble: 97.82% test acc).
 - **Hand Gesture Control v2.0** ([Repo](https://github.com/labonysur-cloud/hand_gesture_control)): Touchless Windows 10/11 PC controller using Python, MediaPipe Tasks API, and OpenCV.
 - **TingoBingo** ([Live](https://tingo-bingo.vercel.app/) | [Repo](https://github.com/labonysur-cloud/Tingo-Bingo)): Full-stack pet social network and marketplace built with Next.js 16, React 19, Supabase, and Firebase Auth.
 - **ReviewReply AI** ([Live](https://review-reply-ai-eta.vercel.app/) | [Repo](https://github.com/labonysur-cloud/ReviewReply_AI)): Client-side AI review response generator with 22-language support and analytics.

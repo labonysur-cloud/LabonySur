@@ -360,27 +360,35 @@
                 <!-- Histopathological Image Classification -->
                 <div class="project-card">
                     <div class="project-visual">
-                        <img src="asset/projects/histopathology.png" alt="Histopathological Image Classification"
-                            class="project-image contain">
+                        <img src="asset/projects/histopathology.png" alt="Histopathological Image Classification (LC25000) - In-Browser AI Demo"
+                            class="project-image">
                     </div>
                     <div class="project-info">
                         <div class="project-header">
                             <h4>Histopathological Image Classification</h4>
                         </div>
                         <p class="project-description">
-                            Automated lung and colon cancer detection on the LC25000 dataset (25,000 images across 5 classes).
-                            Combines sequential image processing (Grayscale, Gaussian Blur, CLAHE, Otsu's Thresholding) with
-                            transfer learning across 5 CNN backbones; fine-tuned EfficientNetB0 achieves 97.84% validation accuracy and 0.98 F1-score.
+                            Automated lung and colon cancer classification on LC25000 (25,000 tiles, 5 classes) using a
+                            leakage-controlled source-tile group split, 5 pretrained CNN backbones, CLAHE-Otsu ablation,
+                            and exact analytical Grad-CAM. On 3,573 untouched test tiles, the 5-model RGB ensemble reaches
+                            97.82% accuracy (0.9782 macro F1) and fine-tuned ResNet50 reaches 97.65%. Deployed as a
+                            zero-server React/TypeScript web app running 100% locally in-browser via ONNX Runtime Web
+                            (FP16 model, 46.90 MB) on Cloudflare Workers &amp; Hugging Face.
                         </p>
                         <div class="project-tags">
-                            <span class="tag">Deep Learning</span>
-                            <span class="tag">EfficientNetB0</span>
+                            <span class="tag">ResNet50</span>
+                            <span class="tag">ONNX Runtime Web</span>
+                            <span class="tag">Grad-CAM</span>
                             <span class="tag">Medical Imaging</span>
-                            <span class="tag">OpenCV</span>
+                            <span class="tag">Cloudflare Workers</span>
                         </div>
                         <div class="project-links">
+                            <a href="https://histopathological-image-classification.labonysur473.workers.dev/"
+                                target="_blank" rel="noopener noreferrer" class="project-link">
+                                <i class="fas fa-external-link-alt"></i> Try It Live
+                            </a>
                             <a href="https://github.com/labonysur-cloud/Histopathological-Image-Classification"
-                                target="_blank" class="project-link">
+                                target="_blank" rel="noopener noreferrer" class="project-link">
                                 <i class="fab fa-github"></i> View Code
                             </a>
                         </div>

@@ -149,8 +149,11 @@ Project 11: "Flying Bird 2D" (Course Project)
 - Highlights: Orthographic 2D projection, procedural primitive shapes (including a 7-band GL_QUAD_STRIP rainbow), multi-layer parallax scrolling (dawn/day/night/rainy themes), matrix transformations, keyframe wing animation, and persistent high-score tracking.
 
 Project 12: "Histopathological Image Classification"
-- Stack: Python, TensorFlow/Keras, OpenCV, Kaggle LC25000 dataset (25,000 images across 5 lung & colon tissue classes).
-- Highlights: Sequential image processing (Grayscale, 5x5 Gaussian Blur, CLAHE, Otsu's Thresholding) + transfer learning comparison across EfficientNetB0, VGG16, ResNet50, MobileNetV2, and DenseNet121. Fine-tuned EfficientNetB0 achieves 97.84% validation accuracy and 0.98 F1-score.
+- Live: https://histopathological-image-classification.labonysur473.workers.dev/
+- Model Weights: https://huggingface.co/Labony/histopathology-resnet50-onnx
+- Repo: https://github.com/labonysur-cloud/Histopathological-Image-Classification
+- Stack: TensorFlow/Keras, OpenCV, ONNX Runtime Web (WASM), React + TypeScript + Vite, Cloudflare Workers, Hugging Face Model Hub.
+- Highlights: LC25000 dataset (25,000 tiles, 5 lung & colon classes) with a leakage-controlled source-tile group split (17,606 train / 3,821 val / 3,573 untouched test). Benchmarked 5 CNN backbones (EfficientNetB0, VGG16, ResNet50, MobileNetV2, DenseNet121) + CLAHE-Otsu ablation. On the untouched test split, the 5-model RGB soft-voting ensemble achieves 97.82% accuracy (0.9782 macro F1) and fine-tuned ResNet50 achieves 97.65% accuracy (0.9766 macro F1). Deployed as a zero-server, $0/month, 100% browser-side AI app with an FP16 ONNX model (46.90 MB) and exact analytical Grad-CAM explainability.
 
 Project 13: "Hand Gesture Control for Windows (v2.0)"
 - Stack: Python 3.11+, MediaPipe Tasks API (21-point hand landmarks), OpenCV 4.x.
