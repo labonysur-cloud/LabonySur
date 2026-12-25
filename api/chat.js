@@ -148,12 +148,31 @@ Project 11: "Flying Bird 2D" (Course Project)
 - Stack: C++ and legacy OpenGL (FreeGLUT).
 - Highlights: Orthographic 2D projection, procedural primitive shapes (including a 7-band GL_QUAD_STRIP rainbow), multi-layer parallax scrolling (dawn/day/night/rainy themes), matrix transformations, keyframe wing animation, and persistent high-score tracking.
 
-Project 12: "Histopathological Image Classification"
-- Live: https://histopathological-image-classification.labonysur473.workers.dev/
-- Model Weights: https://huggingface.co/Labony/histopathology-resnet50-onnx
-- Repo: https://github.com/labonysur-cloud/Histopathological-Image-Classification
-- Stack: TensorFlow/Keras, OpenCV, ONNX Runtime Web (WASM), React + TypeScript + Vite, Cloudflare Workers, Hugging Face Model Hub.
-- Highlights: LC25000 dataset (25,000 tiles, 5 lung & colon classes) with a leakage-controlled source-tile group split (17,606 train / 3,821 val / 3,573 untouched test). Benchmarked 5 CNN backbones (EfficientNetB0, VGG16, ResNet50, MobileNetV2, DenseNet121) + CLAHE-Otsu ablation. On the untouched test split, the 5-model RGB soft-voting ensemble achieves 97.82% accuracy (0.9782 macro F1) and fine-tuned ResNet50 achieves 97.65% accuracy (0.9766 macro F1). Deployed as a zero-server, $0/month, 100% browser-side AI app with an FP16 ONNX model (46.90 MB) and exact analytical Grad-CAM explainability.
+Project 12: "Histopathological Image Classification (LC25000)"
+- Live Web App: https://histopathological-image-classification.labonysur473.workers.dev/ (instant, always-on, $0/month, no cold sleep)
+- ONNX Model Weights (Hugging Face): https://huggingface.co/Labony/histopathology-resnet50-onnx
+- GitHub Repo: https://github.com/labonysur-cloud/Histopathological-Image-Classification
+- Dataset: Kaggle LC25000 (AndrewMVD) — 25,000 balanced lung & colon histopathology tiles (5,000 per class, 224x224).
+- 5 Classes: colon_aca (Colon adenocarcinoma, Malignant), colon_n (Benign colon), lung_aca (Lung adenocarcinoma, Malignant), lung_n (Benign lung), lung_scc (Lung squamous cell carcinoma, Malignant).
+- Leakage-Controlled Split: source_tile_group_70_15_15 via lc25000_image_groups.csv (zero cross-split leakage) — Train: 17,606 | Val: 3,821 | Untouched Test: 3,573.
+- CLAHE-Otsu Preprocessing Ablation Cache: Grayscale -> 5x5 Gaussian Blur -> CLAHE (clipLimit=3.0, tileGridSize=(8,8)) -> Otsu binary inverse thresholding (25,000/25,000 processed, 0 failures).
+- Training Setup: Kaggle 2x GPU, TensorFlow 2.21.0, mixed_float16, batch_size=16, dropout=0.35, label_smoothing=0.05.
+- Full Test Results (Untouched 3,573-image test split):
+  * RGB Soft-Voting Ensemble (5 models): 97.82% acc, 0.9786 macro prec, 0.9785 macro rec, 0.9782 macro F1 (78 total errors)
+  * ResNet50 RGB Fine-tuned (LIVE WEB MODEL): 97.65% acc, 0.9765 macro prec, 0.9767 macro rec, 0.9766 macro F1, Val Acc 98.85%, Val Loss 0.2516 (84 total errors)
+  * DenseNet121 RGB Frozen: 97.40% test acc (0.9741 F1) | EfficientNetB0 RGB Frozen: 96.95% (0.9694 F1)
+  * ResNet50 RGB Frozen: 96.47% (0.9649 F1) | MobileNetV2 RGB Frozen: 95.89% (0.9592 F1)
+  * VGG16 RGB Frozen: 95.63% (0.9561 F1) | EfficientNetB0 OTSU Frozen: 85.45% (0.8550 F1)
+- Per-Class F1 (Fine-tuned ResNet50 / RGB Ensemble): colon_aca 0.9986 / 0.9993 (support 735), colon_n 0.9985 / 0.9993 (677), lung_n 0.9904 / 0.9897 (719), lung_scc 0.9522 / 0.9575 (714), lung_aca 0.9433 / 0.9454 (728). Most remaining errors are between lung_aca and lung_scc due to overlapping glandular/squamous morphology.
+- Zero-Server Client-Side AI Architecture: React + TypeScript + Vite static frontend on Cloudflare Workers + ONNX Runtime Web (WASM) + public weights on Hugging Face cached locally via Cache API. Uploaded images NEVER leave the visitor's device (100% privacy).
+- ONNX Export & Exact Analytical Grad-CAM (scripts/export_onnx.py):
+  * best_model.keras (219.25 MB, original checkpoint, git-ignored)
+  * model_fp32.onnx (91.73 MB, max |diff| 1.49e-07 vs Keras FP32)
+  * model_fp16.onnx (46.90 MB, 4.7x smaller, max |diff| 9.72e-05, classifier head kept in FP32)
+  * gradcam_head.bin (2.01 MB, max |diff| 6.51e-05)
+  * Single forward pass outputs predictions [1,5], resnet50 [1,7,7,2048], and classifier_dense [1,256] to compute exact analytical Grad-CAM mathematically identical to TensorFlow GradientTape (~318 ms local inference).
+- Extra Tooling: Modular Python ML pipeline (src/), unit tests (tests/), Kaggle notebook (histopathology-classification.ipynb), exported results/figures, and optional local Streamlit dashboard (app.py).
+- Medical Disclaimer: Educational/research prototype trained on LC25000 — NOT a certified medical device and NOT for clinical diagnosis.
 
 Project 13: "Hand Gesture Control for Windows (v2.0)"
 - Stack: Python 3.11+, MediaPipe Tasks API (21-point hand landmarks), OpenCV 4.x.
